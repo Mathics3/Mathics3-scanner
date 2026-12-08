@@ -166,7 +166,6 @@ def interactive_eval_loop(shell: TerminalShell, code_tokenize_format: bool):
         try:
             source_text = shell.feed()
             tokens(shell, source_text, code_tokenize_format)
-            pass
         except NamedCharacterSyntaxError:
             shell.errmsg(
                 "Syntax",

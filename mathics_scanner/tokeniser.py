@@ -8,7 +8,7 @@ See classes `Token` and `Tokeniser`.
 import itertools
 import re
 import string
-from typing import Dict, Final, List, Optional, Set, Tuple
+from typing import Final
 
 from mathics_scanner.characters import (
     LETTERLIKES,
@@ -31,13 +31,13 @@ from mathics_scanner.escape_sequences import parse_escape_sequence
 # The below get (re)initialized in by init_module()
 # from operator data.
 #######################################################
-NO_MEANING_OPERATORS = {}
+NAMED_OPERATORS = {}
 
 # String of the final character of a "box-operators" value,
 # This is used in t_String for escape-sequence handling.
 # The below is roughly correct, but we overwrite this
 # from operators.json data in init_module()
-BOXING_CONSTRUCT_SUFFIXES: Set[str] = {
+BOXING_CONSTRUCT_SUFFIXES: set[str] = {
     "%",
     "/",
     "@",
@@ -53,10 +53,10 @@ BOXING_CONSTRUCT_SUFFIXES: Set[str] = {
 }
 
 # The below are intialized in init_module().
-FILENAME_TOKENS: List = []
-NAME_PATTERN_TOKENS: List = []
-TOKENS: List[Tuple] = []
-TOKEN_INDICES: Dict = {}
+FILENAME_TOKENS: list = []
+NAME_PATTERN_TOKENS: list = []
+TOKENS: list[tuple] = []
+TOKEN_INDICES: dict = {}
 
 ##############################################
 # special patterns
@@ -141,9 +141,7 @@ FILENAME_PATTERN = r"""
 (?P=quote)                                  (?# Closing quotation mark)
 """
 
-base_names_pattern = r"((?![0-9])([0-9${0}{1}{2}])+)".format(
-    LETTERS, LETTERLIKES, NAMES_WILDCARDS
-)
+base_names_pattern = rf"((?![0-9])([0-9${LETTERS}{LETTERLIKES}{NAMES_WILDCARDS}])+)"
 full_names_pattern = rf"(`?{base_names_pattern}(`{base_names_pattern})*)"
 
 
@@ -152,7 +150,7 @@ full_names_pattern = rf"(`?{base_names_pattern}(`{base_names_pattern})*)"
 # FIXME incorporate the below table into Function/Operators YAML
 # Table of correspondences between a Mathics3 token name (or "tag")
 # and WMA CodeTokenize name
-MATHICS3_TAG_TO_CODETOKENIZE: Final[Dict[str, str]] = {
+MATHICS3_TAG_TO_CODETOKENIZE: Final[dict[str, str]] = {
     "AddTo": "PlusEqual",
     "Alternatives": "Bar",
     "And": "AmpAmp",
@@ -162,6 +160,7 @@ MATHICS3_TAG_TO_CODETOKENIZE: Final[Dict[str, str]] = {
     "Decrement": "MinusMinus",
     "Divide": "Slash",
     "DivideBy": "SlashEqual",
+    "Element": "Element",
     "Equal": "EqualEqual",
     "Factorial": "Bang",
     "Factorial2": "BangBang",
@@ -211,7 +210,7 @@ MATHICS3_TAG_TO_CODETOKENIZE: Final[Dict[str, str]] = {
 # ensure that all of the token-name candidates are considered.
 
 # This is not Final since init_module adds to it.
-LITERAL_TOKENS: Dict[str, Tuple[str]] = {
+LITERAL_TOKENS: dict[str, tuple[str]] = {
     "!": (
         # Note that "Factorial" has to come last.
         "Unequal",
@@ -351,23 +350,22 @@ def init_module():
 
     global BOXING_CONSTRUCT_SUFFIXES
 
-    BOXING_CONSTRUCT_SUFFIXES = set(
-        [
-            op_str[-1]
-            for op_str in itertools.chain.from_iterable(
-                OPERATOR_DATA["box-operators"].values()
-            )
-        ]
-    ) | set(["*", ")", "("])
+    BOXING_CONSTRUCT_SUFFIXES = {
+        op_str[-1]
+        for op_str in itertools.chain.from_iterable(
+            OPERATOR_DATA["box-operators"].values()
+        )
+    } | {"*", ")", "("}
 
-    global NO_MEANING_OPERATORS
-    NO_MEANING_OPERATORS = (
+    global NAMED_OPERATORS
+    NAMED_OPERATORS = (
         set(OPERATOR_DATA["no-meaning-infix-operators"].keys())
         | set(OPERATOR_DATA["no-meaning-prefix-operators"].keys())
         | set(OPERATOR_DATA["no-meaning-postfix-operators"].keys())
+        | set(OPERATOR_DATA["flat-binary-operators"].keys())
     )
 
-    tokens: List[Tuple[str, ...]] = [
+    tokens: list[tuple[str, ...]] = [
         ("LinearSyntaxStar", r" \\[*]"),
         ("Definition", r"\? "),
         ("Get", r"\<\<"),
@@ -571,7 +569,7 @@ def init_module():
     NAME_PATTERN_TOKENS.extend(compile_tokens(name_pattern_tokens))
 
 
-def find_indices(literals: dict) -> Dict[str, Tuple[int, ...]]:
+def find_indices(literals: dict) -> dict[str, tuple[int, ...]]:
     "find indices of literal tokens"
 
     literal_indices = {}
@@ -646,7 +644,7 @@ class Token:
         )
 
     def __repr__(self) -> str:
-        return f"Token({repr(self.tag)}, {repr(self.text)}, {self.pos})"
+        return f"Token({self.tag!r}, {self.text!r}, {self.pos})"
 
     @property
     def code_tokenize_format(self) -> str:
@@ -656,7 +654,7 @@ class Token:
         token_name = MATHICS3_TAG_TO_CODETOKENIZE.get(self.tag, self.tag)
         if token_name not in ("String", "Symbol"):
             token_name = f"Token`{token_name}"
-        return f"LeafNode[{token_name}, {repr(self.text)}, {self.pos}]"
+        return f"LeafNode[{token_name}, {self.text!r}, {self.pos}]"
 
 
 class Tokeniser:
@@ -666,7 +664,7 @@ class Tokeniser:
     """
 
     # TODO: Check if this dict should be updated using the init_module function
-    modes = {
+    modes: Final[dict[str, tuple]] = {
         "expr": (TOKENS, TOKEN_INDICES),
         "filename": (FILENAME_TOKENS, {}),
         "name-pattern": (NAME_PATTERN_TOKENS, {}),
@@ -725,7 +723,7 @@ class Tokeniser:
     def is_inside_box(self, value: bool) -> None:
         self._is_inside_box = value
 
-    def sntx_message(self, start_pos: Optional[int] = None) -> Tuple[str, int, int]:
+    def sntx_message(self, start_pos: int | None = None) -> tuple[str, int, int]:
         """Send a "sntx{b,f} error message to the input-reading
         feeder.
 
@@ -761,7 +759,7 @@ class Tokeniser:
 
         # Look for a matching pattern.
         indices = self.token_indices.get(source_text[self.pos], ())
-        pattern_match: Optional[re.Match] = None
+        pattern_match: re.Match | None = None
         tag = "??invalid"
         if indices:
             for index in indices:
@@ -935,7 +933,7 @@ class Tokeniser:
         """
         return self._token_mode(pattern_match, "QuestionQuestion", "name-pattern")
 
-    def t_RawBackslash(self, pattern_match: Optional[re.Match]) -> Token:
+    def t_RawBackslash(self, pattern_match: re.Match | None) -> Token:
         r"""Break out from ``pattern_match`` tokens which start with a backslash, '\'."""
         source_text = self.source_text
         start_pos = self.pos + 1
@@ -958,9 +956,8 @@ class Tokeniser:
             raise
 
         # Is there a way to DRY with "next()?
-        if named_character != "":
-            if named_character in NO_MEANING_OPERATORS:
-                return Token(named_character, escape_str, start_pos - 1)
+        if named_character != "" and named_character in NAMED_OPERATORS:
+            return Token(named_character, escape_str, start_pos - 1)
 
         # Look for a pattern matching leading context \.
 
@@ -1041,7 +1038,7 @@ class Tokeniser:
 
         return Token(tag, text, start_pos)
 
-    def t_String(self, _: Optional[re.Match]) -> Token:
+    def t_String(self, _: re.Match | None) -> Token:
         """Break out from self.source_text the next token which is expected to be a String.
         The string value of the returned token will have a double quote (") in the first and last
         positions of the returned string.

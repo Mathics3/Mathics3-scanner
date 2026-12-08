@@ -1,11 +1,10 @@
-# -*- coding: utf-8 -*-
 """
 Tests translation from strings to sequences of tokens.
 """
 
 import random
 import sys
-from typing import Dict, Final, List, Tuple
+from typing import Final
 
 import pytest
 
@@ -20,7 +19,7 @@ from mathics_scanner.feed import MultiLineFeeder, SingleLineFeeder
 from mathics_scanner.location import ContainerKind
 from mathics_scanner.tokeniser import LITERAL_TOKENS, Token, Tokeniser, is_symbol_name
 
-OPERATOR_TO_STRING: Final[Dict[str, Tuple[str, ...]]] = OPERATOR_DATA[
+OPERATOR_TO_STRING: Final[dict[str, tuple[str, ...]]] = OPERATOR_DATA[
     "operator-to-string"
 ]
 
@@ -50,7 +49,7 @@ def invalid_error(error_message: str):
         tokens(error_message)
 
 
-def multiline_tokens(tokenizer) -> List[Token]:
+def multiline_tokens(tokenizer) -> list[Token]:
     tokens = []
     while True:
         token = tokenizer.next()
@@ -77,7 +76,7 @@ def tags(source_code):
     return [token.tag for token in tokens(source_code)]
 
 
-def tokens(source_code) -> List[Token]:
+def tokens(source_code) -> list[Token]:
     tokeniser = Tokeniser(
         SingleLineFeeder(source_code, "<tokens>", ContainerKind.STRING)
     )
@@ -334,6 +333,14 @@ def test_pre():
         Token("Increment", "++", 0),
         Token("Symbol", "x", 2),
         Token("Increment", "++", 3),
+    ]
+
+
+def test_operators():
+    assert tokens(r"1 \[Element] Integers") == [
+        Token("Number", "1", 0),
+        Token("Element", "∈", 2),
+        Token("Symbol", "Integers", 13),
     ]
 
 
