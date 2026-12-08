@@ -345,10 +345,25 @@ def test_pre():
 
 
 def test_operators():
+    assert tokens(r"1 ∈ Integers") == [
+        Token("Number", "1", 0),
+        Token("Element", "∈", 2),
+        Token("Symbol", "Integers", 4),
+    ]
     assert tokens(r"1 \[Element] Integers") == [
         Token("Number", "1", 0),
         Token("Element", "∈", 2),
         Token("Symbol", "Integers", 13),
+    ]
+    assert tokens(r"1 ∉ Integers") == [
+        Token("Number", "1", 0),
+        Token("NotElement", "∉", 2),
+        Token("Symbol", "Integers", 4),
+    ]
+    assert tokens(r"1 \[NotElement] Integers") == [
+        Token("Number", "1", 0),
+        Token("NotElement", "∉", 2),
+        Token("Symbol", "Integers", 16),
     ]
 
 

@@ -8,7 +8,7 @@ import os.path as osp
 import sys
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Dict, Tuple
+from typing import Any
 
 import click
 import yaml
@@ -23,9 +23,9 @@ except ImportError:
 
     version_file = Path(__file__).parent.parent / "version.py"
     version_content = version_file.read_text()
-    version_line = [
+    version_line = next(
         line for line in version_content.split("\n") if line.startswith("__version__")
-    ][0]
+    )
     __version__ = ast.literal_eval(version_line.split("=")[1].strip().split("#")[0])
 
 from mathics_scanner.version import __version__  # noqa
@@ -44,8 +44,8 @@ OPERATOR_FIELDS = [
 
 
 def compile_tables(
-    operator_data: Dict[str, dict], character_data: Dict[str, dict]
-) -> Dict[str, dict]:
+    operator_data: dict[str, dict], character_data: dict[str, dict]
+) -> dict[str, dict]:
     """
     Compiles the general table into the tables used internally by the library.
     This facilitates fast access of this information by clients needing this
@@ -61,27 +61,28 @@ def compile_tables(
         if (operator_name := character_info.get("operator-name")) is not None:
             operator_name_to_character_name[operator_name] = character_name
 
+    character_to_operator = {}
     box_operators = {}
-    flat_binary_operators: Dict[str, int] = {}
-    left_binary_operators: Dict[str, int] = {}
-    miscellaneous_operators: Dict[str, int] = {}
+    flat_binary_operators: dict[str, int] = {}
+    left_binary_operators: dict[str, int] = {}
+    miscellaneous_operators: dict[str, int] = {}
     no_meaning_infix_operators = {}
     no_meaning_postfix_operators = {}
     no_meaning_prefix_operators = {}
-    nonassoc_binary_operators: Dict[str, int] = {}
+    nonassoc_binary_operators: dict[str, int] = {}
     operator2string = defaultdict(list)
-    operator2amslatex: Dict[str, str] = {}
-    postfix_operators: Dict[str, int] = {}
-    prefix_operators: Dict[str, int] = {}
-    right_binary_operators: Dict[str, int] = {}
-    ternary_operators: Dict[str, Tuple[int, int]] = {}
+    operator2amslatex: dict[str, str] = {}
+    postfix_operators: dict[str, int] = {}
+    prefix_operators: dict[str, int] = {}
+    right_binary_operators: dict[str, int] = {}
+    ternary_operators: dict[str, tuple[int, int]] = {}
 
     for operator_name, operator_info in operator_data.items():
         precedence = operator_info["precedence"]
 
         affix = operator_info["affix"]
         arity = operator_info["arity"]
-        operator_dict: Dict[str, Any] = {}
+        operator_dict: dict[str, Any] = {}
 
         associativity = operator_info["associativity"]
         if arity == "Ternary":
@@ -125,8 +126,18 @@ def compile_tables(
                 continue
             character_info = character_data.get(character_name)
 
-        unicode_char = character_info.get("unicode-equivalent", "no-unicode")
         ascii_chars = character_info.get("ascii", "no-ascii")
+
+        # Preserve the operator-name alias while also recording the canonical
+        # named-character name.
+        character_name = operator_name_to_character_name.get(operator_name)
+        if character_name is None and character_data.get(operator_name):
+            character_name = operator_name
+        if character_name and character_name != operator_name:
+            character_to_operator[character_name] = operator_name
+            operator2string[operator_name].append(rf"\[{character_name}]")
+
+        unicode_char = character_info.get("unicode-equivalent", "no-unicode")
 
         if unicode_char != "no-unicode":
             operator2string[operator_name].append(unicode_char)
@@ -155,6 +166,7 @@ def compile_tables(
 
     return {
         "box-operators": box_operators,
+        "character-to-operator": character_to_operator,
         "flat-binary-operators": flat_binary_operators,
         "left-binary-operators": left_binary_operators,
         "miscellaneous-operators": miscellaneous_operators,

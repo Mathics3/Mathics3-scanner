@@ -11,11 +11,13 @@ import string
 from typing import Final
 
 from mathics_scanner.characters import (
+    CHARACTER_TO_OPERATOR,
     LETTERLIKES,
     LETTERS,
     NAME_TO_WL_UNICODE,
     NAMED_CHARACTERS,
     OPERATOR_DATA,
+    OPERATOR_NAMES,
     OPERATORS_TABLE_PATH,
 )
 from mathics_scanner.errors import (
@@ -31,7 +33,7 @@ from mathics_scanner.escape_sequences import parse_escape_sequence
 # The below get (re)initialized in by init_module()
 # from operator data.
 #######################################################
-NAMED_OPERATORS = {}
+CHARACTER_TO_OPERATOR = {}
 
 # String of the final character of a "box-operators" value,
 # This is used in t_String for escape-sequence handling.
@@ -224,12 +226,12 @@ LITERAL_TOKENS: dict[str, tuple[str]] = {
     ),
     "%": ("Out",),
     "&": ("And", "Function"),
-    "'": ("Derivative",),
+    # "'": ("Derivative",),  # Redundant?
     "(": ("OpenParen",),
     ")": ("CloseParen",),
     "*": ("NonCommutativeMultiply", "TimesBy", "Times"),
     "+": ("Increment", "AddTo", "Plus"),
-    ",": ("RawComma",),
+    # ",": ("RawComma",),  # Redundant?
     "-": (
         # Note that "Minus" has to come last.
         "Decrement",
@@ -318,7 +320,7 @@ LITERAL_TOKENS: dict[str, tuple[str]] = {
         "UpSet",
         "Power",
     ),
-    "_": ("Pattern",),
+    # "_": ("Pattern",),  # Redundant ?
     "`": (
         "Pattern",
         "Symbol",
@@ -356,13 +358,24 @@ def init_module():
         )
     } | {"*", ")", "("}
 
-    global NAMED_OPERATORS
-    NAMED_OPERATORS = (
-        set(OPERATOR_DATA["no-meaning-infix-operators"].keys())
-        | set(OPERATOR_DATA["no-meaning-prefix-operators"].keys())
-        | set(OPERATOR_DATA["no-meaning-postfix-operators"].keys())
-        | set(OPERATOR_DATA["flat-binary-operators"].keys())
-    )
+    operator_to_string = OPERATOR_DATA["operator-to-string"]
+
+    # Operators represented by named characters may also be entered using
+    # raw Unicode.  Add both forms to the main expression token table.
+    generated_operator_tokens = []
+    operator_spellings = {}
+    for operator_name, spellings in operator_to_string.items():
+        for spelling in spellings:
+            if not spelling or "\\" in spelling:
+                continue
+
+            # Literal regex characters, especially operators such as +,
+            # *, ?, and |, must be escaped.
+            pattern = rf" {re.escape(spelling)} "
+            generated_operator_tokens.append((operator_name, pattern))
+            operator_spellings.setdefault(spelling[0], []).append(
+                (len(spelling), operator_name)
+            )
 
     tokens: list[tuple[str, ...]] = [
         ("LinearSyntaxStar", r" \\[*]"),
@@ -421,7 +434,7 @@ def init_module():
         ("Cross", f" {NAME_TO_WL_UNICODE['Cross']} | {NAMED_CHARACTERS['Cross']} "),
         ("Decrement", r" \-\- "),
         ("Del", rf" {NAMED_CHARACTERS['Del']} "),
-        ("Derivative", r" \' "),
+        # ("Derivative", r" \' "),    # Redundant ?
         # ('DifferenceDelta', r' \u2206 '),
         # https://reference.wolfram.com/language/ref/character/DirectedEdge.html
         (
@@ -438,8 +451,7 @@ def init_module():
         ),
         ("Divide", rf" \/| {NAMED_CHARACTERS['Divide']} "),
         ("DivideBy", r" \/\=  "),
-        ("Dot", r" \. "),
-        ("Element", r" {NAMED_CHARACTERS['Element']} "),
+        # ("Dot", r" \. "), # Redundant?
         (
             "Equal",
             rf" (\=\=) | {NAME_TO_WL_UNICODE['Equal']} | {NAMED_CHARACTERS['Equal']} | \uf7d9 ",
@@ -530,6 +542,13 @@ def init_module():
         ("UpSetDelayed", r" \^\:\= "),
         ("VerticalSeparator", r" {NAME_TO_WL_UNICODE['VerticalSeparator']} "),
     ]
+
+    # Append generated patterns after the explicit table.  A more specific
+    # spelling should precede a shorter one by sorting the operator list.
+    for spelling in sorted(operator_spellings, key=len, reverse=True):
+        pass
+
+    tokens.extend(generated_operator_tokens)
 
     for table_name in ("box-operators", "no-meaning-infix-operators"):
         table_info = OPERATOR_DATA[table_name]
@@ -954,9 +973,20 @@ class Tokeniser:
             self.feeder.message(escape_error.name, escape_error.tag, *escape_error.args)
             raise
 
-        # Is there a way to DRY with "next()?
-        if named_character in NAMED_OPERATORS:
-            return Token(named_character, escape_str, start_pos - 1)
+        if (
+            named_character
+            and (
+                operator_name := CHARACTER_TO_OPERATOR.get(
+                    named_character, named_character
+                )
+            )
+            in OPERATOR_NAMES
+        ):
+            return Token(
+                operator_name,
+                escape_str,
+                start_pos - 1,
+            )
 
         # Look for a pattern matching leading context \.
 

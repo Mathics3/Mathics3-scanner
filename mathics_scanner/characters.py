@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """This module contains character translation tables for Wolfram's
 internal representation of `named characters
 <https://reference.wolfram.com/language/tutorial/InputAndOutputInNotebooks.html#4718>`_
@@ -12,7 +11,7 @@ expressions.
 import os
 import os.path as osp
 import re
-from typing import Dict, Final
+from typing import Final
 
 try:
     import ujson
@@ -91,22 +90,22 @@ else:
 # Fill in tables from read-in JSON.
 
 # ESC sequence aliases:
-ALIASED_CHARACTERS: Final[Dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
+ALIASED_CHARACTERS: Final[dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
     "aliased-characters", {}
 )
 
-BOXING_UNICODE_TO_ASCII: Final[Dict[str, str]] = BOXING_CHARACTER_DATA.get(
+BOXING_UNICODE_TO_ASCII: Final[dict[str, str]] = BOXING_CHARACTER_DATA.get(
     "unicode-to-ascii", {}
 )
-BOXING_ASCII_TO_UNICODE: Final[Dict[str, str]] = BOXING_CHARACTER_DATA.get(
+BOXING_ASCII_TO_UNICODE: Final[dict[str, str]] = BOXING_CHARACTER_DATA.get(
     "ascii-to-unicode", {}
 )
 
 # All supported named characters:
-NAMED_CHARACTERS: Final[Dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
+NAMED_CHARACTERS: Final[dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
     "named-characters", {}
 )
-NAME_TO_WL_UNICODE: Final[Dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
+NAME_TO_WL_UNICODE: Final[dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
     "name-to-wl-unicode", {}
 )
 
@@ -136,10 +135,10 @@ LETTERS: Final[str] = (
 )
 
 # Character ranges of letterlikes
-LETTERLIKES: Final[Dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get("letterlikes", {})
+LETTERLIKES: Final[dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get("letterlikes", {})
 
 # Conversion from WL to the fully qualified names
-_wl_to_ascii: Final[Dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
+_wl_to_ascii: Final[dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
     "wl-to-ascii-dict", {}
 )
 _wl_to_ascii_re: Final[re.Pattern] = re.compile(
@@ -150,7 +149,7 @@ _wl_to_ascii_re: Final[re.Pattern] = re.compile(
 _wl_to_amstex = NAMED_CHARACTERS_COLLECTION.get("wl-to-amslatex", {})
 
 # Conversion from WL to Unicode
-_wl_to_unicode: Final[Dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
+_wl_to_unicode: Final[dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
     "wl-to-unicode-dict", {}
 )
 _wl_to_unicode_re: Final[re.Pattern] = re.compile(
@@ -158,7 +157,7 @@ _wl_to_unicode_re: Final[re.Pattern] = re.compile(
 )
 
 # Conversion from Unicode to WL
-_unicode_to_wl: Final[Dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
+_unicode_to_wl: Final[dict[str, str]] = NAMED_CHARACTERS_COLLECTION.get(
     "unicode-to-wl-dict", {}
 )
 _unicode_to_wl_re: Final[re.Pattern] = re.compile(
@@ -166,7 +165,14 @@ _unicode_to_wl_re: Final[re.Pattern] = re.compile(
 )
 
 # Unicode to ASCII
-CHARACTER_TO_NAME = {char: rf"\[{name}]" for name, char in NAMED_CHARACTERS.items()}
+CHARACTER_TO_NAME: Final[dict[str, str]] = {
+    char: rf"\[{name}]" for name, char in NAMED_CHARACTERS.items()
+}
+
+CHARACTER_TO_OPERATOR: Final[dict[str, str]] = OPERATOR_DATA["character-to-operator"]
+OPERATOR_PRECEDENCES: Final[dict[str, int]] = OPERATOR_DATA["operator-precedences"]
+OPERATOR_NAMES: Final[set[str]] = set(OPERATOR_PRECEDENCES.keys())
+
 # TODO: add WL characters to CHARACTER_TO_NAME. For example, "\uf74c" in WMA is named as
 # \[DifferentialD]. Here we are using "\U0001d451" for that name, because is a character
 # we can print with standard fonts. The problem with this approach is that the map
