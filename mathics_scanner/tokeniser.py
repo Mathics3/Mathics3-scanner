@@ -16,7 +16,6 @@ from mathics_scanner.characters import (
     NAME_TO_WL_UNICODE,
     NAMED_CHARACTERS,
     OPERATOR_DATA,
-    OPERATOR_NAMES,
     OPERATORS_TABLE_PATH,
 )
 from mathics_scanner.errors import (
@@ -28,11 +27,9 @@ from mathics_scanner.errors import (
 )
 from mathics_scanner.escape_sequences import parse_escape_sequence
 
-#####################################################
-# The below get (re)initialized in by init_module()
-# from operator data.
-#######################################################
-CHARACTER_TO_OPERATOR: dict[str, str] = {}
+CHARACTER_TO_OPERATOR: Final[dict[str, str]] = OPERATOR_DATA["character-to-operator"]
+OPERATOR_PRECEDENCES: Final[dict[str, int]] = OPERATOR_DATA["operator-precedences"]
+OPERATOR_NAMES: Final[set[str]] = set(OPERATOR_PRECEDENCES.keys())
 
 # String of the final character of a "box-operators" value,
 # This is used in t_String for escape-sequence handling.
@@ -356,9 +353,6 @@ def init_module():
             OPERATOR_DATA["box-operators"].values()
         )
     } | {"*", ")", "("}
-
-    global CHARACTER_TO_OPERATOR
-    CHARACTER_TO_OPERATOR = OPERATOR_DATA["character-to-operator"]
 
     operator_to_string = OPERATOR_DATA["operator-to-string"]
 

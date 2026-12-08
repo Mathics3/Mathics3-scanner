@@ -169,9 +169,6 @@ CHARACTER_TO_NAME: Final[dict[str, str]] = {
     char: rf"\[{name}]" for name, char in NAMED_CHARACTERS.items()
 }
 
-OPERATOR_PRECEDENCES: Final[dict[str, int]] = OPERATOR_DATA["operator-precedences"]
-OPERATOR_NAMES: Final[set[str]] = set(OPERATOR_PRECEDENCES.keys())
-
 # TODO: add WL characters to CHARACTER_TO_NAME. For example, "\uf74c" in WMA is named as
 # \[DifferentialD]. Here we are using "\U0001d451" for that name, because is a character
 # we can print with standard fonts. The problem with this approach is that the map
