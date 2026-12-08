@@ -169,7 +169,6 @@ CHARACTER_TO_NAME: Final[dict[str, str]] = {
     char: rf"\[{name}]" for name, char in NAMED_CHARACTERS.items()
 }
 
-CHARACTER_TO_OPERATOR: Final[dict[str, str]] = OPERATOR_DATA["character-to-operator"]
 OPERATOR_PRECEDENCES: Final[dict[str, int]] = OPERATOR_DATA["operator-precedences"]
 OPERATOR_NAMES: Final[set[str]] = set(OPERATOR_PRECEDENCES.keys())
 

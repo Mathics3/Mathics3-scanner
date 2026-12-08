@@ -11,7 +11,6 @@ import string
 from typing import Final
 
 from mathics_scanner.characters import (
-    CHARACTER_TO_OPERATOR,
     LETTERLIKES,
     LETTERS,
     NAME_TO_WL_UNICODE,
@@ -33,7 +32,7 @@ from mathics_scanner.escape_sequences import parse_escape_sequence
 # The below get (re)initialized in by init_module()
 # from operator data.
 #######################################################
-CHARACTER_TO_OPERATOR = {}
+CHARACTER_TO_OPERATOR: dict[str, str] = {}
 
 # String of the final character of a "box-operators" value,
 # This is used in t_String for escape-sequence handling.
@@ -357,6 +356,9 @@ def init_module():
             OPERATOR_DATA["box-operators"].values()
         )
     } | {"*", ")", "("}
+
+    global CHARACTER_TO_OPERATOR
+    CHARACTER_TO_OPERATOR = OPERATOR_DATA["character-to-operator"]
 
     operator_to_string = OPERATOR_DATA["operator-to-string"]
 

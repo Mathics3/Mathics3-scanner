@@ -24,9 +24,9 @@ jobs:
         pip install -e .
     - name: Install JSON files
       run: |
-        python -m mathics_scanner.generate.boxing_characters
-        python -m mathics_scanner.generate.named_characters
-        python -m mathics_scanner.generate.operators
+        MATHICS3_TABLE_GENERATION=t python -m mathics_scanner.generate.boxing_characters
+        MATHICS3_TABLE_GENERATION=t python -m mathics_scanner.generate.named_characters
+        MATHICS3_TABLE_GENERATION=t python -m mathics_scanner.generate.operators
     - name: Test Mathics3 Scanner
       run: |
         pip install -r requirements-dev.txt
