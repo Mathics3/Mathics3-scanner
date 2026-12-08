@@ -26,7 +26,7 @@ def get_srcdir() -> str:
     return osp.realpath(directory_path)
 
 
-in_generating_tables = os.environ.get("MATHICS3_TABLE_GENERATION", False)
+in_generating_tables = os.environ.get("MATHICS3_TABLE_GENERATION", None)
 
 JSON_DATA_DIR: Final[str] = osp.join(get_srcdir(), "data")
 
@@ -50,7 +50,7 @@ if osp.exists(NAMED_CHARACTERS_PATH):
 else:
     if not in_generating_tables:
         print(
-            "Warning: Mathics3 named character information are missing; "
+            "Warning: Mathics3 named character information is missing; "
             f"expected to be in {NAMED_CHARACTERS_PATH}"
         )
         print("Please run the " "mathics_scanner/generate/named_characters.py script")
@@ -64,7 +64,7 @@ if osp.exists(OPERATORS_TABLE_PATH):
 else:
     if not in_generating_tables:
         print(
-            "Mathics3 Operator information are missing; "
+            "Mathics3 Operator information is missing; "
             f"expected to be in {OPERATORS_TABLE_PATH}\n"
             "Please run the mathics_scanner/generate/operators.py script"
         )
@@ -79,7 +79,7 @@ if osp.exists(BOXING_CHARACTERS_PATH):
 else:
     if not in_generating_tables:
         print(
-            "Mathics3 boxing character information are missing; "
+            "Mathics3 boxing character information is missing; "
             f"expected to be in {BOXING_CHARACTERS_PATH}\n"
             "Please run the mathics_scanner/generate/boxing_characters.py script"
         )

@@ -27,11 +27,11 @@ jobs:
         pip install -e . --no-build-isolation
     - name: Install JSON files
       run: |
-        python -m mathics_scanner.generate.boxing_characters -o mathics_scanner/data/boxing-characters.json
+        MATHICS3_TABLE_GENERATION=t python -m mathics_scanner.generate.boxing_characters -o mathics_scanner/data/boxing-characters.json
         ls -l mathics_scanner/data/boxing-characters.json
-        python -m mathics_scanner.generate.named_characters -o mathics_scanner/data/named-characters.json
+        MATHICS3_TABLE_GENERATION=t python -m mathics_scanner.generate.named_characters -o mathics_scanner/data/named-characters.json
         ls -l mathics_scanner/data/named-characters.json
-        python -m mathics_scanner.generate.operators -o mathics_scanner/data/operators.json
+        MATHICS3_TABLE_GENERATION=t python -m mathics_scanner.generate.operators -o mathics_scanner/data/operators.json
         ls -l mathics_scanner/data/operators.json
     - name: Build Mathics3
       run: |
