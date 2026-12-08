@@ -5129,23 +5129,26 @@ RadicalBox:
   meaningful: true
   # comments:
 
-RawBackquote:
-  Precedence-Function: 670
-  precedence: 760
-  WolframLanguageData:
-  WolframLanguageData-corrected: 1
-  UnicodeCharacters.tr:
-  UnicodeCharacters-corrected.tr: -10
-  # N-tokens: {}
-  # L-tokens: {"``"}
-  # O-tokens: {}
-  # usage: "number `` s"
-  FullForm: number``s
-  arity: Binary
-  affix: Infix
-  associativity: null
-  meaningful: true
-  # comments: Specifies the accuracy (in number of digits to the right of decimal) of "number", where s is a positive decimal expressed without using ^^ or `. A magnitude must come after ``.
+# Note: Although RawBackquote could be considered an operator specifying the accuracy
+# of a number, in Mathics3 code (as in WMA), it is handled in the tokenizer.
+
+# RawBackquote:
+#   Precedence-Function: 670
+#   precedence: 760
+#   WolframLanguageData:
+#   WolframLanguageData-corrected: 1
+#   UnicodeCharacters.tr:
+#   UnicodeCharacters-corrected.tr: -10
+#   # N-tokens: {}
+#   # L-tokens: {"``"}
+#   # O-tokens: {}
+#   # usage: "number `` s"
+#   FullForm: number``s
+#   arity: Binary
+#   affix: Infix
+#   associativity: null
+#   meaningful: true
+#   # comments: Specifies the accuracy (in number of digits to the right of decimal) of "number", where s is a positive decimal expressed without using ^^ or `. A magnitude must come after ``.
 
 # QuestionQuestion precedence needs to be less than Definition "?" which is
 # 5000 so that we don't treat ?? as ? ?.
