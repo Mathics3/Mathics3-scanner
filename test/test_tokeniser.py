@@ -72,6 +72,14 @@ def single_token(source_code) -> Token:
     return token
 
 
+def syntax_error(error_message: str, failure_message: str):
+    with pytest.raises(SyntaxError):
+        tokens(error_message)
+        # If this point is reached,
+        # report an assert-failure message given to us.
+        pytest.fail(failure_message)
+
+
 def tags(source_code):
     return [token.tag for token in tokens(source_code)]
 
@@ -381,6 +389,9 @@ def test_symbol():
     check_symbol("context`name")
     check_symbol("`name")
     check_symbol("`context`name")
+    syntax_error(
+        r"a \[RawBackquote] b", r"\[RawBackquote] should not be treated as an operator"
+    )
 
 
 def test_unset():

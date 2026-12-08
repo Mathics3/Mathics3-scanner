@@ -160,7 +160,6 @@ MATHICS3_TAG_TO_CODETOKENIZE: Final[dict[str, str]] = {
     "Decrement": "MinusMinus",
     "Divide": "Slash",
     "DivideBy": "SlashEqual",
-    "Element": "Element",
     "Equal": "EqualEqual",
     "Factorial": "Bang",
     "Factorial2": "BangBang",
@@ -357,12 +356,15 @@ def init_module():
         )
     } | {"*", ")", "("}
 
+    # RawBackQuote, which is a binary operator for the accurracy of a number like
+    # 3.1416`3, is excluded from NamedOperators so that it can be used inside
+    # an identifier. For example, "a\[RawBackquote]b" or "a`b" is a valid symbol.
     global NAMED_OPERATORS
     NAMED_OPERATORS = (
         set(OPERATOR_DATA["no-meaning-infix-operators"].keys())
         | set(OPERATOR_DATA["no-meaning-prefix-operators"].keys())
         | set(OPERATOR_DATA["no-meaning-postfix-operators"].keys())
-        | set(OPERATOR_DATA["flat-binary-operators"].keys())
+        | set(OPERATOR_DATA["flat-binary-operators"].keys()) - {"RawBackquote"}
     )
 
     tokens: list[tuple[str, ...]] = [
@@ -956,7 +958,7 @@ class Tokeniser:
             raise
 
         # Is there a way to DRY with "next()?
-        if named_character != "" and named_character in NAMED_OPERATORS:
+        if named_character in NAMED_OPERATORS:
             return Token(named_character, escape_str, start_pos - 1)
 
         # Look for a pattern matching leading context \.
