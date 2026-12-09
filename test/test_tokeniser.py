@@ -213,7 +213,7 @@ def test_backslash_named_character():
         Token("Symbol", "a", 0),
         Token("Integral", "∫", 2),
         Token("Symbol", "b", 14),
-    ], "Position in a hex-encoded character should be relative to source position (4) instead of position in hex-encoded character"
+    ], "Test position of a named character as an operator"
 
 
 @pytest.mark.parametrize(
