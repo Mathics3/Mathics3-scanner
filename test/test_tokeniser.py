@@ -1,11 +1,10 @@
-# -*- coding: utf-8 -*-
 """
 Tests translation from strings to sequences of tokens.
 """
 
 import random
 import sys
-from typing import Dict, Final, List, Tuple
+from typing import Final
 
 import pytest
 
@@ -20,7 +19,7 @@ from mathics_scanner.feed import MultiLineFeeder, SingleLineFeeder
 from mathics_scanner.location import ContainerKind
 from mathics_scanner.tokeniser import LITERAL_TOKENS, Token, Tokeniser, is_symbol_name
 
-OPERATOR_TO_STRING: Final[Dict[str, Tuple[str, ...]]] = OPERATOR_DATA[
+OPERATOR_TO_STRING: Final[dict[str, tuple[str, ...]]] = OPERATOR_DATA[
     "operator-to-string"
 ]
 
@@ -50,7 +49,7 @@ def invalid_error(error_message: str):
         tokens(error_message)
 
 
-def multiline_tokens(tokenizer) -> List[Token]:
+def multiline_tokens(tokenizer) -> list[Token]:
     tokens = []
     while True:
         token = tokenizer.next()
@@ -73,11 +72,19 @@ def single_token(source_code) -> Token:
     return token
 
 
+def syntax_error(error_message: str, failure_message: str):
+    with pytest.raises(SyntaxError):
+        tokens(error_message)
+        # If this point is reached,
+        # report an assert-failure message given to us.
+        pytest.fail(failure_message)
+
+
 def tags(source_code):
     return [token.tag for token in tokens(source_code)]
 
 
-def tokens(source_code) -> List[Token]:
+def tokens(source_code) -> list[Token]:
     tokeniser = Tokeniser(
         SingleLineFeeder(source_code, "<tokens>", ContainerKind.STRING)
     )
@@ -189,6 +196,24 @@ def test_backslash_named_character():
     r"""Tests \[Backslash] named character"""
     assert tokens(r"\[Backslash]") == [Token("Backslash", "\u2216", 0)]
     incomplete_error("\\")
+    assert tokens(r"\[Alpha]") == [
+        Token("Symbol", "α", 0),
+    ], r"Position in a named character accounts for leading \[ and is not negative"
+    assert tokens(r"a + \[Alpha]") == [
+        Token("Symbol", "a", 0),
+        Token("Plus", "+", 2),
+        Token("Symbol", "α", 4),
+    ], "Position in a named character should be relative to source position (4) instead of position in named character"
+    assert tokens(r"a + \:03b1") == [
+        Token("Symbol", "a", 0),
+        Token("Plus", "+", 2),
+        Token("Symbol", "α", 4),
+    ], "Position in a hex-encoded character should be relative to source position (4) instead of position in hex-encoded character"
+    assert tokens(r"a \[Integral] b") == [
+        Token("Symbol", "a", 0),
+        Token("Integral", "∫", 2),
+        Token("Symbol", "b", 14),
+    ], "Test position of a named character as an operator"
 
 
 @pytest.mark.parametrize(
@@ -337,6 +362,29 @@ def test_pre():
     ]
 
 
+def test_operators():
+    assert tokens(r"1 ∈ Integers") == [
+        Token("Number", "1", 0),
+        Token("Element", "∈", 2),
+        Token("Symbol", "Integers", 4),
+    ]
+    assert tokens(r"1 \[Element] Integers") == [
+        Token("Number", "1", 0),
+        Token("Element", "∈", 2),
+        Token("Symbol", "Integers", 13),
+    ]
+    assert tokens(r"1 ∉ Integers") == [
+        Token("Number", "1", 0),
+        Token("NotElement", "∉", 2),
+        Token("Symbol", "Integers", 4),
+    ]
+    assert tokens(r"1 \[NotElement] Integers") == [
+        Token("Number", "1", 0),
+        Token("NotElement", "∉", 2),
+        Token("Symbol", "Integers", 16),
+    ]
+
+
 def test_precision():
     check_number("1.5`-5")
     check_number("1.5`0")
@@ -374,6 +422,9 @@ def test_symbol():
     check_symbol("context`name")
     check_symbol("`name")
     check_symbol("`context`name")
+    syntax_error(
+        r"a \[RawBackquote] b", r"\[RawBackquote] should not be treated as an operator"
+    )
 
 
 def test_unset():

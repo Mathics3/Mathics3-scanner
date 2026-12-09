@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
+        python-version: ['3.12', '3.13', '3.14', '3.15']
     steps:
     - uses: actions/checkout@v7
     - name: Set up Python ${{ matrix.python-version }}
@@ -24,9 +24,9 @@ jobs:
         pip install -e .
     - name: Install JSON files
       run: |
-        python -m mathics_scanner.generate.boxing_characters
-        python -m mathics_scanner.generate.named_characters
-        python -m mathics_scanner.generate.operators
+        MATHICS3_TABLE_GENERATION=t python -m mathics_scanner.generate.boxing_characters
+        MATHICS3_TABLE_GENERATION=t python -m mathics_scanner.generate.named_characters
+        MATHICS3_TABLE_GENERATION=t python -m mathics_scanner.generate.operators
     - name: Test Mathics3 Scanner
       run: |
         pip install -r requirements-dev.txt

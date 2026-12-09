@@ -8,7 +8,7 @@ See classes `Token` and `Tokeniser`.
 import itertools
 import re
 import string
-from typing import Dict, Final, List, Optional, Set, Tuple
+from typing import Final
 
 from mathics_scanner.characters import (
     LETTERLIKES,
@@ -27,17 +27,15 @@ from mathics_scanner.errors import (
 )
 from mathics_scanner.escape_sequences import parse_escape_sequence
 
-#####################################################
-# The below get (re)initialized in by init_module()
-# from operator data.
-#######################################################
-NO_MEANING_OPERATORS = {}
+CHARACTER_TO_OPERATOR: Final[dict[str, str]] = OPERATOR_DATA["character-to-operator"]
+OPERATOR_PRECEDENCES: Final[dict[str, int]] = OPERATOR_DATA["operator-precedences"]
+OPERATOR_NAMES: Final[set[str]] = set(OPERATOR_PRECEDENCES.keys())
 
 # String of the final character of a "box-operators" value,
 # This is used in t_String for escape-sequence handling.
 # The below is roughly correct, but we overwrite this
 # from operators.json data in init_module()
-BOXING_CONSTRUCT_SUFFIXES: Set[str] = {
+BOXING_CONSTRUCT_SUFFIXES: set[str] = {
     "%",
     "/",
     "@",
@@ -53,10 +51,10 @@ BOXING_CONSTRUCT_SUFFIXES: Set[str] = {
 }
 
 # The below are intialized in init_module().
-FILENAME_TOKENS: List = []
-NAME_PATTERN_TOKENS: List = []
-TOKENS: List[Tuple] = []
-TOKEN_INDICES: Dict = {}
+FILENAME_TOKENS: list = []
+NAME_PATTERN_TOKENS: list = []
+TOKENS: list[tuple] = []
+TOKEN_INDICES: dict = {}
 
 ##############################################
 # special patterns
@@ -141,9 +139,7 @@ FILENAME_PATTERN = r"""
 (?P=quote)                                  (?# Closing quotation mark)
 """
 
-base_names_pattern = r"((?![0-9])([0-9${0}{1}{2}])+)".format(
-    LETTERS, LETTERLIKES, NAMES_WILDCARDS
-)
+base_names_pattern = rf"((?![0-9])([0-9${LETTERS}{LETTERLIKES}{NAMES_WILDCARDS}])+)"
 full_names_pattern = rf"(`?{base_names_pattern}(`{base_names_pattern})*)"
 
 
@@ -152,7 +148,7 @@ full_names_pattern = rf"(`?{base_names_pattern}(`{base_names_pattern})*)"
 # FIXME incorporate the below table into Function/Operators YAML
 # Table of correspondences between a Mathics3 token name (or "tag")
 # and WMA CodeTokenize name
-MATHICS3_TAG_TO_CODETOKENIZE: Final[Dict[str, str]] = {
+MATHICS3_TAG_TO_CODETOKENIZE: Final[dict[str, str]] = {
     "AddTo": "PlusEqual",
     "Alternatives": "Bar",
     "And": "AmpAmp",
@@ -211,14 +207,14 @@ MATHICS3_TAG_TO_CODETOKENIZE: Final[Dict[str, str]] = {
 # ensure that all of the token-name candidates are considered.
 
 # This is not Final since init_module adds to it.
-LITERAL_TOKENS: Dict[str, Tuple[str]] = {
+LITERAL_TOKENS: dict[str, tuple[str]] = {
     "!": (
         # Note that "Factorial" has to come last.
         "Unequal",
         "Factorial2",
         "Factorial",
     ),
-    '"': ("String",),
+    # '"': ("String",),  # Redundant?
     "#": (
         # Note that "Slot" has to come last.
         "SlotSequence",
@@ -226,12 +222,12 @@ LITERAL_TOKENS: Dict[str, Tuple[str]] = {
     ),
     "%": ("Out",),
     "&": ("And", "Function"),
-    "'": ("Derivative",),
+    # "'": ("Derivative",),  # Redundant?
     "(": ("OpenParen",),
     ")": ("CloseParen",),
     "*": ("NonCommutativeMultiply", "TimesBy", "Times"),
     "+": ("Increment", "AddTo", "Plus"),
-    ",": ("RawComma",),
+    # ",": ("RawComma",),  # Redundant?
     "-": (
         # Note that "Minus" has to come last.
         "Decrement",
@@ -320,7 +316,7 @@ LITERAL_TOKENS: Dict[str, Tuple[str]] = {
         "UpSet",
         "Power",
     ),
-    "_": ("Pattern",),
+    # "_": ("Pattern",),  # Redundant ?
     "`": (
         "Pattern",
         "Symbol",
@@ -351,23 +347,33 @@ def init_module():
 
     global BOXING_CONSTRUCT_SUFFIXES
 
-    BOXING_CONSTRUCT_SUFFIXES = set(
-        [
-            op_str[-1]
-            for op_str in itertools.chain.from_iterable(
-                OPERATOR_DATA["box-operators"].values()
+    BOXING_CONSTRUCT_SUFFIXES = {
+        op_str[-1]
+        for op_str in itertools.chain.from_iterable(
+            OPERATOR_DATA["box-operators"].values()
+        )
+    } | {"*", ")", "("}
+
+    operator_to_string = OPERATOR_DATA["operator-to-string"]
+
+    # Operators represented by named characters may also be entered using
+    # raw Unicode.  Add both forms to the main expression token table.
+    generated_operator_tokens = []
+    operator_spellings = {}
+    for operator_name, spellings in operator_to_string.items():
+        for spelling in spellings:
+            if not spelling or "\\" in spelling:
+                continue
+
+            # Literal regex characters, especially operators such as +,
+            # *, ?, and |, must be escaped.
+            pattern = rf" {re.escape(spelling)} "
+            generated_operator_tokens.append((operator_name, pattern))
+            operator_spellings.setdefault(spelling[0], []).append(
+                (len(spelling), operator_name)
             )
-        ]
-    ) | set(["*", ")", "("])
 
-    global NO_MEANING_OPERATORS
-    NO_MEANING_OPERATORS = (
-        set(OPERATOR_DATA["no-meaning-infix-operators"].keys())
-        | set(OPERATOR_DATA["no-meaning-prefix-operators"].keys())
-        | set(OPERATOR_DATA["no-meaning-postfix-operators"].keys())
-    )
-
-    tokens: List[Tuple[str, ...]] = [
+    tokens: list[tuple[str, ...]] = [
         ("LinearSyntaxStar", r" \\[*]"),
         ("Definition", r"\? "),
         ("Get", r"\<\<"),
@@ -424,7 +430,7 @@ def init_module():
         ("Cross", f" {NAME_TO_WL_UNICODE['Cross']} | {NAMED_CHARACTERS['Cross']} "),
         ("Decrement", r" \-\- "),
         ("Del", rf" {NAMED_CHARACTERS['Del']} "),
-        ("Derivative", r" \' "),
+        # ("Derivative", r" \' "),    # Redundant?
         # ('DifferenceDelta', r' \u2206 '),
         # https://reference.wolfram.com/language/ref/character/DirectedEdge.html
         (
@@ -441,14 +447,13 @@ def init_module():
         ),
         ("Divide", rf" \/| {NAMED_CHARACTERS['Divide']} "),
         ("DivideBy", r" \/\=  "),
-        ("Dot", r" \. "),
-        ("Element", r" {NAMED_CHARACTERS['Element']} "),
+        # ("Dot", r" \. "), # Redundant?
         (
             "Equal",
             rf" (\=\=) | {NAME_TO_WL_UNICODE['Equal']} | {NAMED_CHARACTERS['Equal']} | \uf7d9 ",
         ),
-        ("Equivalent", r" {NAMED_CHARACTERS['Equivalent']} "),
-        ("Exists", r" {NAMED_CHARACTERS['Exists']} "),
+        # ("Equivalent", r" {NAMED_CHARACTERS['Equivalent']} "),  # Redundant?
+        # ("Exists", r" {NAMED_CHARACTERS['Exists']} "),  # Redundant?
         ("Factorial", r" \! "),
         ("Factorial2", r" \!\! "),
         ("ForAll", r" {NAMED_CHARACTERS['ForAll']} "),
@@ -461,7 +466,7 @@ def init_module():
         ("HermitianConjugate", r" {NAME_TO_WL_UNICODE['HermtianConjugate']} "),
         ("Implies", rf" {NAME_TO_WL_UNICODE['Implies']} "),
         ("Increment", r" \+\+ "),
-        ("Infix", r" \~ "),
+        # ("Infix", r" \~ "),  # Redundant?
         ("QuestionQuestion", r"\?\?"),
         ("Integral", f" {NAME_TO_WL_UNICODE['Integral']} "),
         ("Intersection", rf" {NAMED_CHARACTERS['Intersection']} "),
@@ -534,6 +539,14 @@ def init_module():
         ("VerticalSeparator", r" {NAME_TO_WL_UNICODE['VerticalSeparator']} "),
     ]
 
+    # FIXME: for future improvemnet
+    # Append generated patterns after the explicit table.  A more specific
+    # spelling should precede a shorter one by sorting the operator list.
+    # for spelling in sorted(operator_spellings, key=len, reverse=True):
+    #     pass  # figure out what to do here.
+
+    tokens.extend(generated_operator_tokens)
+
     for table_name in ("box-operators", "no-meaning-infix-operators"):
         table_info = OPERATOR_DATA[table_name]
         for operator_name, unicode in table_info.items():
@@ -571,7 +584,7 @@ def init_module():
     NAME_PATTERN_TOKENS.extend(compile_tokens(name_pattern_tokens))
 
 
-def find_indices(literals: dict) -> Dict[str, Tuple[int, ...]]:
+def find_indices(literals: dict) -> dict[str, tuple[int, ...]]:
     "find indices of literal tokens"
 
     literal_indices = {}
@@ -646,7 +659,7 @@ class Token:
         )
 
     def __repr__(self) -> str:
-        return f"Token({repr(self.tag)}, {repr(self.text)}, {self.pos})"
+        return f"Token({self.tag!r}, {self.text!r}, {self.pos})"
 
     @property
     def code_tokenize_format(self) -> str:
@@ -656,7 +669,7 @@ class Token:
         token_name = MATHICS3_TAG_TO_CODETOKENIZE.get(self.tag, self.tag)
         if token_name not in ("String", "Symbol"):
             token_name = f"Token`{token_name}"
-        return f"LeafNode[{token_name}, {repr(self.text)}, {self.pos}]"
+        return f"LeafNode[{token_name}, {self.text!r}, {self.pos}]"
 
 
 class Tokeniser:
@@ -666,7 +679,7 @@ class Tokeniser:
     """
 
     # TODO: Check if this dict should be updated using the init_module function
-    modes = {
+    modes: Final[dict[str, tuple]] = {
         "expr": (TOKENS, TOKEN_INDICES),
         "filename": (FILENAME_TOKENS, {}),
         "name-pattern": (NAME_PATTERN_TOKENS, {}),
@@ -725,7 +738,7 @@ class Tokeniser:
     def is_inside_box(self, value: bool) -> None:
         self._is_inside_box = value
 
-    def sntx_message(self, start_pos: Optional[int] = None) -> Tuple[str, int, int]:
+    def sntx_message(self, start_pos: int | None = None) -> tuple[str, int, int]:
         """Send a "sntx{b,f} error message to the input-reading
         feeder.
 
@@ -761,7 +774,7 @@ class Tokeniser:
 
         # Look for a matching pattern.
         indices = self.token_indices.get(source_text[self.pos], ())
-        pattern_match: Optional[re.Match] = None
+        pattern_match: re.Match | None = None
         tag = "??invalid"
         if indices:
             for index in indices:
@@ -935,7 +948,7 @@ class Tokeniser:
         """
         return self._token_mode(pattern_match, "QuestionQuestion", "name-pattern")
 
-    def t_RawBackslash(self, pattern_match: Optional[re.Match]) -> Token:
+    def t_RawBackslash(self, pattern_match: re.Match | None) -> Token:
         r"""Break out from ``pattern_match`` tokens which start with a backslash, '\'."""
         source_text = self.source_text
         start_pos = self.pos + 1
@@ -957,10 +970,20 @@ class Tokeniser:
             self.feeder.message(escape_error.name, escape_error.tag, *escape_error.args)
             raise
 
-        # Is there a way to DRY with "next()?
-        if named_character != "":
-            if named_character in NO_MEANING_OPERATORS:
-                return Token(named_character, escape_str, start_pos - 1)
+        if (
+            named_character
+            and (
+                operator_name := CHARACTER_TO_OPERATOR.get(
+                    named_character, named_character
+                )
+            )
+            in OPERATOR_NAMES
+        ):
+            return Token(
+                operator_name,
+                escape_str,
+                start_pos - 1,
+            )
 
         # Look for a pattern matching leading context \.
 
@@ -979,13 +1002,14 @@ class Tokeniser:
                 if pattern_match is not None:
                     break
 
-        # No matching found.
         if pattern_match is None:
             tag, pre, post = self.sntx_message()
             raise SyntaxError(tag, pre, post)
 
         text = pattern_match.group(0)
-        start_pos = pattern_match.start(0)
+        # "start_pos" points to position of \, so we need to account only
+        # for "[".
+        start_pos += pattern_match.start(0) - 1
 
         # Is there a way to DRY with t_String?"
         # See t_String for differences.
@@ -1041,7 +1065,7 @@ class Tokeniser:
 
         return Token(tag, text, start_pos)
 
-    def t_String(self, _: Optional[re.Match]) -> Token:
+    def t_String(self, _: re.Match | None) -> Token:
         """Break out from self.source_text the next token which is expected to be a String.
         The string value of the returned token will have a double quote (") in the first and last
         positions of the returned string.

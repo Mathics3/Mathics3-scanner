@@ -30,7 +30,7 @@ class TerminalShell(LineFeeder):
         in_prefix: str = "In",
         out_prefix: str = "Out",
     ):
-        super(TerminalShell, self).__init__("<stdin>")
+        super().__init__("<stdin>")
         self.input_encoding = locale.getpreferredencoding()
         self.lineno = 0
         self.in_prefix = in_prefix
@@ -48,8 +48,8 @@ class TerminalShell(LineFeeder):
         except ImportError:
             pass
 
-        # Try importing colorama to escape ansi sequences for cross platform
-        # colors
+        # Try importing colorama to escape ANSI sequences for cross platform
+        # colors.
         try:
             from colorama import init as colorama_init
         except ImportError:
@@ -112,7 +112,7 @@ class TerminalShell(LineFeeder):
     def get_out_prompt(self, start_line: int) -> str:
         line_number = self.get_last_line_number()
         if start_line == line_number:
-            prefix_str = "{0}[{1}]= ".format(self.out_prefix, line_number)
+            prefix_str = f"{self.out_prefix}[{line_number}]= "
             return " " * len(prefix_str)
         else:
             return "{2}{0}[{3}{1}{4}]= {5}".format(
@@ -121,7 +121,7 @@ class TerminalShell(LineFeeder):
 
     def to_output(self, text):
         line_number = self.get_last_line_number()
-        newline = "\n" + " " * len("Out[{0}]= ".format(line_number))
+        newline = "\n" + " " * len(f"Out[{line_number}]= ")
         return newline.join(text.splitlines())
 
     def read_line(self, prompt):
@@ -166,7 +166,6 @@ def interactive_eval_loop(shell: TerminalShell, code_tokenize_format: bool):
         try:
             source_text = shell.feed()
             tokens(shell, source_text, code_tokenize_format)
-            pass
         except NamedCharacterSyntaxError:
             shell.errmsg(
                 "Syntax",
