@@ -1007,7 +1007,9 @@ class Tokeniser:
             raise SyntaxError(tag, pre, post)
 
         text = pattern_match.group(0)
-        start_pos += pattern_match.start(0) - len(r"\[")
+        # "start_pos" points to position of \, so we need to account only
+        # for "[".
+        start_pos += pattern_match.start(0) - 1
 
         # Is there a way to DRY with t_String?"
         # See t_String for differences.
