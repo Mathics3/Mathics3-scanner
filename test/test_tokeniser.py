@@ -196,6 +196,11 @@ def test_backslash_named_character():
     r"""Tests \[Backslash] named character"""
     assert tokens(r"\[Backslash]") == [Token("Backslash", "\u2216", 0)]
     incomplete_error("\\")
+    assert tokens(r"a + \[Alpha]") == [
+        Token("Symbol", "a", 0),
+        Token("Plus", "+", 2),
+        Token("Symbol", "α", 3),
+    ], "Position in a named character should be relative to source position (5) instead of position in named character"
 
 
 @pytest.mark.parametrize(

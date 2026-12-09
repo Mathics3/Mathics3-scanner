@@ -214,7 +214,7 @@ LITERAL_TOKENS: dict[str, tuple[str]] = {
         "Factorial2",
         "Factorial",
     ),
-    '"': ("String",),
+    # '"': ("String",),  # Redundant?
     "#": (
         # Note that "Slot" has to come last.
         "SlotSequence",
@@ -430,7 +430,7 @@ def init_module():
         ("Cross", f" {NAME_TO_WL_UNICODE['Cross']} | {NAMED_CHARACTERS['Cross']} "),
         ("Decrement", r" \-\- "),
         ("Del", rf" {NAMED_CHARACTERS['Del']} "),
-        # ("Derivative", r" \' "),    # Redundant ?
+        # ("Derivative", r" \' "),    # Redundant?
         # ('DifferenceDelta', r' \u2206 '),
         # https://reference.wolfram.com/language/ref/character/DirectedEdge.html
         (
@@ -452,8 +452,8 @@ def init_module():
             "Equal",
             rf" (\=\=) | {NAME_TO_WL_UNICODE['Equal']} | {NAMED_CHARACTERS['Equal']} | \uf7d9 ",
         ),
-        ("Equivalent", r" {NAMED_CHARACTERS['Equivalent']} "),
-        ("Exists", r" {NAMED_CHARACTERS['Exists']} "),
+        # ("Equivalent", r" {NAMED_CHARACTERS['Equivalent']} "),  # Redundant?
+        # ("Exists", r" {NAMED_CHARACTERS['Exists']} "),  # Redundant?
         ("Factorial", r" \! "),
         ("Factorial2", r" \!\! "),
         ("ForAll", r" {NAMED_CHARACTERS['ForAll']} "),
@@ -466,7 +466,7 @@ def init_module():
         ("HermitianConjugate", r" {NAME_TO_WL_UNICODE['HermtianConjugate']} "),
         ("Implies", rf" {NAME_TO_WL_UNICODE['Implies']} "),
         ("Increment", r" \+\+ "),
-        ("Infix", r" \~ "),
+        # ("Infix", r" \~ "),  # Redundant?
         ("QuestionQuestion", r"\?\?"),
         ("Integral", f" {NAME_TO_WL_UNICODE['Integral']} "),
         ("Intersection", rf" {NAMED_CHARACTERS['Intersection']} "),
@@ -539,10 +539,11 @@ def init_module():
         ("VerticalSeparator", r" {NAME_TO_WL_UNICODE['VerticalSeparator']} "),
     ]
 
+    # FIXME: for future improvemnet
     # Append generated patterns after the explicit table.  A more specific
     # spelling should precede a shorter one by sorting the operator list.
-    for spelling in sorted(operator_spellings, key=len, reverse=True):
-        pass
+    # for spelling in sorted(operator_spellings, key=len, reverse=True):
+    #     pass  # figure out what to do here.
 
     tokens.extend(generated_operator_tokens)
 
@@ -1001,13 +1002,12 @@ class Tokeniser:
                 if pattern_match is not None:
                     break
 
-        # No matching found.
         if pattern_match is None:
             tag, pre, post = self.sntx_message()
             raise SyntaxError(tag, pre, post)
 
         text = pattern_match.group(0)
-        start_pos = pattern_match.start(0)
+        start_pos += pattern_match.start(0) - len(r"\[")
 
         # Is there a way to DRY with t_String?"
         # See t_String for differences.
