@@ -10,7 +10,9 @@ on:
 
 jobs:
   pyodide-test:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest (26.04) has no setup-python build of
+    # PYTHON_VERSION 3.13.2, which PYODIDE_VERSION 0.28.2 requires.
+    runs-on: ubuntu-24.04
     env:
       PYODIDE_VERSION: 0.28.2
       # PYTHON_VERSION and EMSCRIPTEN_VERSION are determined by PYODIDE_VERSION.
