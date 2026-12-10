@@ -51,21 +51,21 @@
 #          control-sequence is both allowed in text-mode and math-mode,
 #          then the same control sequence also appears in amslatex.
 #
-#   operator-name: If present, this symbol is a is part of some
-#                  Mathics3 operator with whose class name is the
-#                  given name. For example, the Divide operator, "/"
-#                  is here.  But some symbols like "`" or "." inside a
-#                  number could be considered either an operator or as
-#                  part of a lexical symbol.  "operators.yml" may
-#                  contain use of these symbols, while here we might
-#                  not (or we might). Also, from an operator
-#                  perspective, an operator name like "Association"
-#                  might have *two* (bracketing) symbols associated
-#                  here: "LeftAssociation" and "RightAssociation".
-#                  More operator information can be found in file
-#                  "operators.yml". Note that some operators like
-#                  Integrate, have several symbols, e.g. Integral and
-#                  DifferentialD used in the operator.
+#   character-name: If present, this symbol is a is part of some
+#                   Mathics3 operator with whose class name is the
+#                   given name. For example, the Divide operator, "/"
+#                   is here.  But some symbols like "`" or "." inside a
+#                   number could be considered either an operator or as
+#                   part of a lexical symbol.  "operators.yml" may
+#                   contain use of these symbols, while here we might
+#                   not (or we might). Also, from an operator
+#                   perspective, an operator name like "Association"
+#                   might have *two* (bracketing) symbols associated
+#                   here: "LeftAssociation" and "RightAssociation".
+#                   More operator information can be found in file
+#                   "operators.yml". Note that some operators like
+#                   Integrate, have several symbols, e.g. Integral and
+#                   DifferentialD used in the operator.
 #
 #
 #   unicode-block: when given, the unicode block, or named ranges of code points.
@@ -143,7 +143,7 @@ AddTo:
   ascii: "+="
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: AddTo
+  character-name: AddTo
 
 ADoubleDot:
   ascii: 'a"'
@@ -199,13 +199,13 @@ Alternatives:
   ascii: "|"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Alternatives
+  character-name: Alternatives
 
 Apply:
   ascii: "@@"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Apply
+  character-name: Apply
 
 
 # @@@ replaces heads at level 1 of expr by f.
@@ -215,13 +215,13 @@ Apply3Ats:
   ascii: "@@@"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: MapApply
+  character-name: MapApply
 
 ApplyTo:
   ascii: "//="
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: ApplyTo
+  character-name: ApplyTo
 
 ARing:
   ascii: 'ao'
@@ -310,7 +310,7 @@ And:
   esc-alias: '&&'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: And
+  character-name: And
   unicode-equivalent: "\u2227"
   unicode-equivalent-name: LOGICAL AND
   unicode-reference: https://www.compart.com/en/unicode/U+2227
@@ -437,7 +437,7 @@ Because:
   amslatex: '\because'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Because
+  character-name: Because
   unicode-equivalent: "\u2235"
   unicode-equivalent-name: BECAUSE
   unicode-reference: https://www.compart.com/en/unicode/U+2235
@@ -535,19 +535,19 @@ Blank:
   ascii: "_"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Blank
+  character-name: Blank
 
 BlankNullSequence:
   ascii: "___"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: BlankNullSequence
+  character-name: BlankNullSequence
 
 BlankSequence:
   ascii: "__"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: BlankSequence
+  character-name: BlankSequence
 
 Breve:
   esc-alias: bv
@@ -625,7 +625,7 @@ Cap:
   amslatex: '\cap'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Cap
+  character-name: Cap
   unicode-equivalent: "\u2322"
   unicode-equivalent-name: FROWN
   unicode-reference: https://www.compart.com/en/unicode/U+2322
@@ -1583,7 +1583,7 @@ CenterDot:
   esc-alias: .
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: CenterDot
+  character-name: CenterDot
   unicode-equivalent: "\xB7"
   unicode-equivalent-name: MIDDLE DOT
   wl-reference: https://reference.wolfram.com/language/ref/character/CenterDot.html
@@ -1638,7 +1638,7 @@ CircleDot:
   esc-alias: c.
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: CircleDot
+  character-name: CircleDot
   unicode-equivalent: "\u2299"
   unicode-equivalent-name: CIRCLED DOT OPERATOR
   unicode-reference: https://www.compart.com/en/unicode/U+2299
@@ -1651,7 +1651,7 @@ CircleMinus:
   esc-alias: c-
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: CircleMinus
+  character-name: CircleMinus
   unicode-equivalent: "\u2296"
   unicode-equivalent-name: CIRCLED MINUS
   unicode-reference: https://www.compart.com/en/unicode/U+2296
@@ -1664,7 +1664,7 @@ CirclePlus:
   esc-alias: c+
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: CirclePlus
+  character-name: CirclePlus
   unicode-equivalent: "\u2295"
   unicode-equivalent-name: CIRCLED PLUS
   unicode-reference: https://www.compart.com/en/unicode/U+2295
@@ -1677,7 +1677,7 @@ CircleTimes:
   esc-alias: c*
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: CircleTimes
+  character-name: CircleTimes
   unicode-equivalent: "\u2297"
   unicode-equivalent-name: CIRCLED TIMES
   unicode-reference: https://www.compart.com/en/unicode/U+2297
@@ -1689,7 +1689,7 @@ ClockwiseContourIntegral:
   esc-alias: ccint
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: ClockwiseContourIntegral
+  character-name: ClockwiseContourIntegral
   unicode-equivalent: "\u2232"
   unicode-equivalent-name: CLOCKWISE CONTOUR INTEGRAL
   unicode-reference: https://www.compart.com/en/unicode/U+2232
@@ -1745,7 +1745,7 @@ Colon:
   esc-alias: ':'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Colon
+  character-name: Colon
   unicode-equivalent: "\u2236"
   unicode-equivalent-name: RATIO
   unicode-reference: https://www.compart.com/en/unicode/U+2236
@@ -1767,19 +1767,19 @@ Composition:
   ascii: "@*"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Composition
+  character-name: Composition
 
 CompoundExpression:
   ascii: ";"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: CompoundExpression
+  character-name: CompoundExpression
 
 Condition:
   ascii: "/;"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Condition
+  character-name: Condition
 
 #
 Conditioned:
@@ -1793,7 +1793,7 @@ Congruent:
   esc-alias: ===
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Congruent
+  character-name: Congruent
   unicode-equivalent: "\u2261"
   unicode-equivalent-name: IDENTICAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2261
@@ -1805,7 +1805,7 @@ Conjugate:
   esc-alias: co
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Conjugate
+  character-name: Conjugate
   wl-reference: https://reference.wolfram.com/language/ref/character/Conjugate.html
   wl-unicode: "\uF3C8"
 
@@ -1813,7 +1813,7 @@ ConjugateTranspose:
   esc-alias: ct
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: ConjugateTranspose
+  character-name: ConjugateTranspose
   wl-reference: https://reference.wolfram.com/language/ref/character/ConjugateTranspose.html
   wl-unicode: "\uF3C9"
 
@@ -1842,7 +1842,7 @@ ContourIntegral:
   esc-alias: cint
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: ContourIntegral
+  character-name: ContourIntegral
   unicode-equivalent: "\u222E"
   unicode-equivalent-name: CONTOUR INTEGRAL
   unicode-reference: https://www.compart.com/en/unicode/U+222E
@@ -1862,7 +1862,7 @@ Coproduct:
   esc-alias: coprod
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Coproduct
+  character-name: Coproduct
   unicode-equivalent: "\u2210"
   unicode-equivalent-name: N-ARY COPRODUCT
   unicode-reference: https://www.compart.com/en/unicode/U+2210
@@ -1884,7 +1884,7 @@ CounterClockwiseContourIntegral:
   esc-alias: cccint
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: CounterClockwiseContourIntegral
+  character-name: CounterClockwiseContourIntegral
   unicode-equivalent: "\u2233"
   unicode-equivalent-name: ANTICLOCKWISE CONTOUR INTEGRAL
   unicode-reference: https://www.compart.com/en/unicode/U+2233
@@ -1906,7 +1906,7 @@ Cup:
   amslatex: '\cup'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Cup
+  character-name: Cup
   unicode-equivalent: "\u2323"
   unicode-equivalent-name: SMILE
   unicode-reference: https://www.compart.com/en/unicode/U+2323
@@ -1918,7 +1918,7 @@ CupCap:
   amslatex: '\stackrel{\smile}{\frown}' # WMA uses \overset instead of \stackrel does not work in the latexdoc.
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: CupCap
+  character-name: CupCap
   unicode-equivalent: "\u224D"
   unicode-equivalent-name: EQUIVALENT TO
   unicode-reference: https://www.compart.com/en/unicode/U+224D
@@ -2060,7 +2060,7 @@ Decrement:
   ascii: "--"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Decrement
+  character-name: Decrement
 
 # See also PatternTest and RawQuestion
 
@@ -2097,7 +2097,7 @@ Del:
   esc-alias: del
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Del
+  character-name: Del
   unicode-equivalent: "\u2207"
   unicode-equivalent-name: NABLA
   unicode-reference: https://www.compart.com/en/unicode/U+2207
@@ -2128,7 +2128,7 @@ Derivative:
   ascii: "'"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Derivative
+  character-name: Derivative
 
 DescendingEllipsis:
   has-unicode-inverse: false
@@ -2155,7 +2155,7 @@ Diamond:
   esc-alias: dia
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Diamond
+  character-name: Diamond
   unicode-equivalent: "\u22C4"
   unicode-equivalent-name: DIAMOND OPERATOR
   unicode-reference: https://www.compart.com/en/unicode/U+22C4
@@ -2196,7 +2196,7 @@ DifferentialD:
   # This can't be letter-like because it is used in derivatives as a function
   is-letter-like: false
   # TODO: This should be a prefix operator
-  operator-name: DifferentialD
+  character-name: DifferentialD
   unicode-equivalent: "\U0001D451"
   unicode-equivalent-name: MATHEMATICAL ITALIC SMALL D
   unicode-reference: https://www.compart.com/en/unicode/U+1D451
@@ -2223,7 +2223,7 @@ DirectedEdge:
   esc-alias: de
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DirectedEdge
+  character-name: DirectedEdge
   unicode-equivalent: "\u21F4"
   unicode-equivalent-name: RIGHT ARROW WITH SMALL CIRCLE
   unicode-reference: https://www.compart.com/en/unicode/U+21F4
@@ -2295,7 +2295,7 @@ Divide:
   esc-alias: div
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Divide
+  character-name: Divide
   unicode-equivalent: "\xF7"
   unicode-equivalent-name: DIVISION SIGN
   wl-reference: https://reference.wolfram.com/language/ref/character/Divide.html
@@ -2306,7 +2306,7 @@ DivideBy:
   ascii: "/="
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DivideBy
+  character-name: DivideBy
 
 Divides:
   amslatex: '\mid'
@@ -2324,14 +2324,14 @@ Dot:
   ascii: "."
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Dot
+  character-name: Dot
 
 DotEqual:
   amslatex: '\doteq'
   esc-alias: .=
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DotEqual
+  character-name: DotEqual
   unicode-equivalent: "\u2250"
   unicode-equivalent-name: APPROACHES THE LIMIT
   unicode-reference: https://www.compart.com/en/unicode/U+2250
@@ -2372,7 +2372,7 @@ DoubleContourIntegral:
   amslatex: '\oiint'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleContourIntegral
+  character-name: DoubleContourIntegral
   unicode-equivalent: "\u222F"
   unicode-equivalent-name: SURFACE INTEGRAL
   unicode-reference: https://www.compart.com/en/unicode/U+222F
@@ -2406,7 +2406,7 @@ DoubleDownArrow:
   amslatex: '\Downarrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleDownArrow
+  character-name: DoubleDownArrow
   unicode-equivalent: "\u21D3"
   unicode-equivalent-name: DOWNWARDS DOUBLE ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21D3
@@ -2419,7 +2419,7 @@ DoubleLeftArrow:
   esc-alias: ' <='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleLeftArrow
+  character-name: DoubleLeftArrow
   unicode-equivalent: "\u21D0"
   unicode-equivalent-name: LEFTWARDS DOUBLE ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21D0
@@ -2432,7 +2432,7 @@ DoubleLeftRightArrow:
   esc-alias: <=>
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleLeftRightArrow
+  character-name: DoubleLeftRightArrow
   unicode-equivalent: "\u21D4"
   unicode-equivalent-name: LEFT RIGHT DOUBLE ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21D4
@@ -2444,7 +2444,7 @@ DoubleLeftTee:
   ascii: '=|'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleLeftTee
+  character-name: DoubleLeftTee
   unicode-equivalent: "\u2AE4"
   unicode-equivalent-name: VERTICAL BAR DOUBLE LEFT TURNSTILE
   unicode-reference: https://www.compart.com/en/unicode/U+2AE4
@@ -2458,7 +2458,7 @@ DoubleLongLeftArrow:
   esc-alias: <==
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleLongLeftArrow
+  character-name: DoubleLongLeftArrow
   unicode-equivalent: "\u27F8"
   unicode-equivalent-name: LONG LEFTWARDS DOUBLE ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+27F8
@@ -2472,7 +2472,7 @@ DoubleLongLeftRightArrow:
   esc-alias: <==>
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleLongLeftRightArrow
+  character-name: DoubleLongLeftRightArrow
   unicode-equivalent: "\u27FA"
   unicode-equivalent-name: LONG LEFT RIGHT DOUBLE ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+27FA
@@ -2486,7 +2486,7 @@ DoubleLongRightArrow:
   esc-alias: ==>
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleLongRightArrow
+  character-name: DoubleLongRightArrow
   unicode-equivalent: "\u27F9"
   unicode-equivalent-name: LONG RIGHTWARDS DOUBLE ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+27F9
@@ -2512,7 +2512,7 @@ DoubleRightArrow:
   esc-alias: ' =>'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleRightArrow
+  character-name: DoubleRightArrow
   unicode-equivalent: "\u21D2"
   unicode-equivalent-name: RIGHTWARDS DOUBLE ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21D2
@@ -2528,7 +2528,7 @@ DoubleRightTee:
   unicode-equivalent: "\u22A8"
   unicode-equivalent-name: 'TRUE'
   unicode-reference: https://www.compart.com/en/unicode/U+22A8
-  operator-name: DoubleRightTee
+  character-name: DoubleRightTee
   wl-reference: https://reference.wolfram.com/language/ref/character/DoubleRightTee.html
   wl-unicode: "\u22A8"
   wl-unicode-name: 'TRUE'
@@ -3157,7 +3157,7 @@ DoubleUpArrow:
   amslatex: '\Uparrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleUpArrow
+  character-name: DoubleUpArrow
   unicode-equivalent: "\u21D1"
   unicode-equivalent-name: UPWARDS DOUBLE ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21D1
@@ -3169,7 +3169,7 @@ DoubleUpDownArrow:
   amslatex: '\Updownarrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleUpDownArrow
+  character-name: DoubleUpDownArrow
   unicode-equivalent: "\u21D5"
   unicode-equivalent-name: UP DOWN DOUBLE ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21D5
@@ -3184,7 +3184,7 @@ DoubleVerticalBar:
   esc-alias: ' ||'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DoubleVerticalBar
+  character-name: DoubleVerticalBar
   unicode-equivalent: "\u2225"
   unicode-equivalent-name: PARALLEL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2225
@@ -3218,7 +3218,7 @@ DownArrow:
   amslatex: '\downarrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownArrow
+  character-name: DownArrow
   unicode-equivalent: "\u2193"
   unicode-equivalent-name: DOWNWARDS ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2193
@@ -3230,7 +3230,7 @@ DownArrowBar:
   amslatex: '\underline{\downarrow}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownArrowBar
+  character-name: DownArrowBar
   unicode-equivalent: "\u2913"
   unicode-equivalent-name: DOWNWARDS ARROW TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2913
@@ -3242,7 +3242,7 @@ DownArrowUpArrow:
   amslatex: '\downarrow \uparrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownArrowUpArrow
+  character-name: DownArrowUpArrow
   unicode-equivalent: "\u21F5"
   unicode-equivalent-name: DOWNWARDS ARROW LEFTWARDS OF UPWARDS ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21F5
@@ -3273,7 +3273,7 @@ DownLeftRightVector:
   amslatex: '\leftharpoondown \rightharpoondown'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownLeftRightVector
+  character-name: DownLeftRightVector
   unicode-equivalent: "\u2950"
   unicode-equivalent-name: LEFT BARB DOWN RIGHT BARB DOWN HARPOON
   unicode-reference: https://www.compart.com/en/unicode/U+2950
@@ -3285,7 +3285,7 @@ DownLeftTeeVector:
   amslatex: '\leftharpoondown |'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownLeftTeeVector
+  character-name: DownLeftTeeVector
   unicode-equivalent: "\u295E"
   unicode-equivalent-name: LEFTWARDS HARPOON WITH BARB DOWN FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+295E
@@ -3297,7 +3297,7 @@ DownLeftVector:
   amslatex: '\leftharpoondown'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownLeftVector
+  character-name: DownLeftVector
   unicode-equivalent: "\u21BD"
   unicode-equivalent-name: LEFTWARDS HARPOON WITH BARB DOWNWARDS
   unicode-reference: https://www.compart.com/en/unicode/U+21BD
@@ -3309,7 +3309,7 @@ DownLeftVectorBar:
   amslatex: '|\leftharpoondown'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownLeftVectorBar
+  character-name: DownLeftVectorBar
   unicode-equivalent: "\u2956"
   unicode-equivalent-name: LEFTWARDS HARPOON WITH BARB DOWN TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2956
@@ -3341,7 +3341,7 @@ DownRightTeeVector:
   amslatex: '|\rightharpoondown'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownRightTeeVector
+  character-name: DownRightTeeVector
   unicode-equivalent: "\u295F"
   unicode-equivalent-name: RIGHTWARDS HARPOON WITH BARB DOWN FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+295F
@@ -3353,7 +3353,7 @@ DownRightVector:
   amslatex: '\rightharpoondown'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownRightVector
+  character-name: DownRightVector
   unicode-equivalent: "\u21C1"
   unicode-equivalent-name: RIGHTWARDS HARPOON WITH BARB DOWNWARDS
   unicode-reference: https://www.compart.com/en/unicode/U+21C1
@@ -3365,7 +3365,7 @@ DownRightVectorBar:
   amslatex: '\rightharpoondown |'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownRightVectorBar
+  character-name: DownRightVectorBar
   unicode-equivalent: "\u2957"
   unicode-equivalent-name: RIGHTWARDS HARPOON WITH BARB DOWN TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2957
@@ -3378,7 +3378,7 @@ DownTee:
   esc-alias: dT
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownTee
+  character-name: DownTee
   unicode-equivalent: "\u22A4"
   unicode-equivalent-name: DOWN TACK
   unicode-reference: https://www.compart.com/en/unicode/U+22A4
@@ -3390,7 +3390,7 @@ DownTeeArrow:
   amslatex: '\bar{\downarrow}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: DownTeeArrow
+  character-name: DownTeeArrow
   unicode-equivalent: "\u21A7"
   unicode-equivalent-name: DOWNWARDS ARROW FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+21A7
@@ -3508,7 +3508,7 @@ Element:
   esc-alias: el
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Element
+  character-name: Element
   unicode-equivalent: "\u2208"
   unicode-equivalent-name: ELEMENT OF
   unicode-reference: https://www.compart.com/en/unicode/U+2208
@@ -3671,7 +3671,7 @@ Equal:
   esc-alias: "=="
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Equal
+  character-name: Equal
   unicode-equivalent: "\u2A75"
   unicode-equivalent-name: TWO CONSECUTIVE EQUALS SIGNS
   unicode-reference: https://www.compart.com/en/unicode/U+2A75
@@ -3684,7 +3684,7 @@ EqualTilde:
   esc-alias: =~
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: EqualTilde
+  character-name: EqualTilde
   unicode-equivalent: "\u2242"
   unicode-equivalent-name: MINUS TILDE
   unicode-reference: https://www.compart.com/en/unicode/U+2242
@@ -3697,7 +3697,7 @@ Equilibrium:
   esc-alias: equi
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Equilibrium
+  character-name: Equilibrium
   unicode-equivalent: "\u21CC"
   unicode-equivalent-name: RIGHTWARDS HARPOON OVER LEFTWARDS HARPOON
   unicode-reference: https://www.compart.com/en/unicode/U+21CC
@@ -3711,7 +3711,7 @@ Equivalent:
   esc-alias: equiv
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Equivalent
+  character-name: Equivalent
   unicode-equivalent: "\u29E6"
   unicode-equivalent-name: GLEICH STARK
   unicode-reference: https://www.compart.com/en/unicode/U+29E6
@@ -3771,7 +3771,7 @@ Exists:
   esc-alias: ex
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Exists
+  character-name: Exists
   unicode-equivalent: "\u2203"
   unicode-equivalent-name: THERE EXISTS
   unicode-reference: https://www.compart.com/en/unicode/U+2203
@@ -3809,7 +3809,7 @@ Factorial:
   ascii: "!"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Factorial
+  character-name: Factorial
 
 # Double Factorial
 # https://en.wikipedia.org/wiki/Double_factorial
@@ -3818,7 +3818,7 @@ Factorial2:
   ascii: "!!"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Factorial2
+  character-name: Factorial2
 
 FiLigature:
   has-unicode-inverse: false
@@ -4001,7 +4001,7 @@ ForAll:
   esc-alias: fa
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: ForAll
+  character-name: ForAll
   unicode-equivalent: "\u2200"
   unicode-equivalent-name: FOR ALL
   unicode-reference: https://www.compart.com/en/unicode/U+2200
@@ -5085,7 +5085,7 @@ Function:
   ascii: "|->"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Function
+  character-name: Function
   unicode-equivalent: "\u27FC"
   unicode-equivalent-name: LONG RIGHTWARDS ARROW FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+21A6
@@ -5099,7 +5099,7 @@ FunctionAmpersand:
   ascii: "&"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Function
+  character-name: Function
 
 Gamma:
   esc-alias: g
@@ -5125,7 +5125,7 @@ Get:
   ascii: "<<"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Get
+  character-name: Get
 
 # Hebrew letter. Used occasionally in pure mathematics in the theory
 # of transfinite cardinals.
@@ -5763,7 +5763,7 @@ GreaterEqual:
   esc-alias: ">="
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: GreaterEqual
+  character-name: GreaterEqual
   unicode-equivalent: "\u2265"
   unicode-equivalent-name: GREATER-THAN OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2265
@@ -5776,7 +5776,7 @@ GreaterEqualLess:
   ascii: '>=<'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: GreaterEqualLess
+  character-name: GreaterEqualLess
   unicode-equivalent: "\u22DB"
   unicode-equivalent-name: GREATER-THAN EQUAL TO OR LESS-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+22DB
@@ -5789,7 +5789,7 @@ GreaterFullEqual:
   ascii: '>=='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: GreaterFullEqual
+  character-name: GreaterFullEqual
   unicode-equivalent: "\u2267"
   unicode-equivalent-name: GREATER-THAN OVER EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2267
@@ -5802,7 +5802,7 @@ GreaterGreater:
   ascii: '>>'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: GreaterGreater
+  character-name: GreaterGreater
   unicode-equivalent: "\u226B"
   unicode-equivalent-name: MUCH GREATER-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+226B
@@ -5815,7 +5815,7 @@ GreaterLess:
   ascii: '><'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: GreaterLess
+  character-name: GreaterLess
   unicode-equivalent: "\u2277"
   unicode-equivalent-name: GREATER-THAN OR LESS-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+2277
@@ -5828,7 +5828,7 @@ GreaterSlantEqual:
   ascii: '>='
   esc-alias: '>/'
   has-unicode-inverse: false
-  operator-name: GreaterSlantEqual
+  character-name: GreaterSlantEqual
   is-letter-like: false
   unicode-equivalent: "\u2A7E"
   unicode-equivalent-name: GREATER-THAN OR SLANTED EQUAL TO
@@ -5842,7 +5842,7 @@ GreaterTilde:
   ascii: '>~'
   esc-alias: '>~'
   has-unicode-inverse: false
-  operator-name: GreaterTilde
+  character-name: GreaterTilde
   is-letter-like: false
   unicode-equivalent: "\u2273"
   unicode-equivalent-name: GREATER-THAN OR EQUIVALENT TO
@@ -5921,7 +5921,7 @@ HumpDownHump:
   amslatex: '\Bumpeq'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: HumpDownHump
+  character-name: HumpDownHump
   unicode-equivalent: "\u224E"
   unicode-equivalent-name: GEOMETRICALLY EQUIVALENT TO
   unicode-reference: https://www.compart.com/en/unicode/U+224E
@@ -5934,7 +5934,7 @@ HumpEqual:
   esc-alias: h=
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: HumpEqual
+  character-name: HumpEqual
   unicode-equivalent: "\u224F"
   unicode-equivalent-name: DIFFERENCE BETWEEN
   unicode-reference: https://www.compart.com/en/unicode/U+224F
@@ -6057,7 +6057,7 @@ Implies:
   esc-alias: =>
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Implies
+  character-name: Implies
   unicode-equivalent: "\u21D2"
   unicode-equivalent-name: RIGHTWARDS DOUBLE ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21D2
@@ -6068,7 +6068,7 @@ Increment:
   ascii: "++"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Increment
+  character-name: Increment
 
 IndentingNewLine:
   esc-alias: nl
@@ -6105,7 +6105,7 @@ Integral:
   esc-alias: int
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Integral
+  character-name: Integral
   unicode-equivalent: "\u222B"
   unicode-equivalent-name: INTEGRAL
   unicode-reference: https://www.compart.com/en/unicode/U+222B
@@ -6117,13 +6117,13 @@ InterpretedBox:
   ascii: '\!'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: InterpretedBox
+  character-name: InterpretedBox
 
 Intersection:
   esc-alias: inter
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Intersection
+  character-name: Intersection
   unicode-equivalent: "\u22C2"
   unicode-equivalent-name: N-ARY INTERSECTION
   unicode-reference: https://www.compart.com/en/unicode/U+22C2
@@ -6269,7 +6269,7 @@ LeftAngleBracket:
   esc-alias: <
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftAngleBracket
+  character-name: LeftAngleBracket
   unicode-equivalent: "\u2329"
   unicode-equivalent-name: LEFT-POINTING ANGLE BRACKET
   unicode-reference: https://www.compart.com/en/unicode/U+2329
@@ -6283,7 +6283,7 @@ LeftArrow:
   esc-alias: <-
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftArrow
+  character-name: LeftArrow
   unicode-equivalent: "\u2190"
   unicode-equivalent-name: LEFTWARDS ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2190
@@ -6296,7 +6296,7 @@ LeftArrowBar:
   ascii: '|<-'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftArrowBar
+  character-name: LeftArrowBar
   unicode-equivalent: "\u21E4"
   unicode-equivalent-name: LEFTWARDS ARROW TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+21E4
@@ -6308,7 +6308,7 @@ LeftArrowRightArrow:
   amslatex: '\leftrightarrows'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftArrowRightArrow
+  character-name: LeftArrowRightArrow
   unicode-equivalent: "\u21C6"
   unicode-equivalent-name: LEFTWARDS ARROW OVER RIGHTWARDS ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21C6
@@ -6323,7 +6323,7 @@ LeftAssociation:
   esc-alias: <|
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftAssociation
+  character-name: LeftAssociation
   wl-reference: https://reference.wolfram.com/language/ref/character/LeftAssociation.html
   wl-unicode: "\uF113"
 
@@ -6343,7 +6343,7 @@ LeftCeiling:
   esc-alias: lc
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftCeiling
+  character-name: LeftCeiling
   unicode-equivalent: "\u2308"
   unicode-equivalent-name: LEFT CEILING
   unicode-reference: https://www.compart.com/en/unicode/U+2308
@@ -6356,7 +6356,7 @@ LeftDoubleBracket:
   esc-alias: '[['
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftDoubleBracket
+  character-name: LeftDoubleBracket
   unicode-equivalent: "\u301A"
   unicode-equivalent-name: LEFT WHITE SQUARE BRACKET
   wl-reference: https://reference.wolfram.com/language/ref/character/LeftDoubleBracket.html
@@ -6369,7 +6369,7 @@ LeftDoubleBracketingBar:
   esc-alias: l||
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftDoubleBracketingBar
+  character-name: LeftDoubleBracketingBar
   unicode-equivalent: "\u2016"
   unicode-equivalent-name: DOUBLE VERTICAL LINE
   unicode-reference: https://www.compart.com/en/unicode/U+2016
@@ -6380,7 +6380,7 @@ LeftDownTeeVector:
   amslatex: '\bar{\downharpoonleft}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftDownTeeVector
+  character-name: LeftDownTeeVector
   unicode-equivalent: "\u2961"
   unicode-equivalent-name: DOWNWARDS HARPOON WITH BARB LEFT FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2961
@@ -6392,7 +6392,7 @@ LeftDownVector:
   amslatex: '\downharpoonleft'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftDownVector
+  character-name: LeftDownVector
   unicode-equivalent: "\u21C3"
   unicode-equivalent-name: DOWNWARDS HARPOON WITH BARB LEFTWARDS
   unicode-reference: https://www.compart.com/en/unicode/U+21C3
@@ -6404,7 +6404,7 @@ LeftDownVectorBar:
   amslatex: '\underline{\downharpoonleft}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftDownVectorBar
+  character-name: LeftDownVectorBar
   unicode-equivalent: "\u2959"
   unicode-equivalent-name: DOWNWARDS HARPOON WITH BARB LEFT TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2959
@@ -6416,7 +6416,7 @@ LeftFloor:
   esc-alias: lf
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftFloor
+  character-name: LeftFloor
   unicode-equivalent: "\u230A"
   unicode-equivalent-name: LEFT FLOOR
   unicode-reference: https://www.compart.com/en/unicode/U+230A
@@ -6439,7 +6439,7 @@ LeftList:
   ascii: "{{"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftList
+  character-name: LeftList
 
 LeftModified:
   esc-alias: '['
@@ -6464,7 +6464,7 @@ LeftRightArrow:
   esc-alias: <->
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftRightArrow
+  character-name: LeftRightArrow
   unicode-equivalent: "\u2194"
   unicode-equivalent-name: LEFT RIGHT ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2194
@@ -6476,7 +6476,7 @@ LeftRightVector:
   amslatex: '\leftharpoonup \rightharpoonup'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftRightVector
+  character-name: LeftRightVector
   unicode-equivalent: "\u294E"
   unicode-equivalent-name: LEFT BARB UP RIGHT BARB UP HARPOON
   unicode-reference: https://www.compart.com/en/unicode/U+294E
@@ -6499,7 +6499,7 @@ LeftTee:
   esc-alias: lT
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftTee
+  character-name: LeftTee
   unicode-equivalent: "\u22A3"
   unicode-equivalent-name: LEFT TACK
   unicode-reference: https://www.compart.com/en/unicode/U+22A3
@@ -6511,7 +6511,7 @@ LeftTeeArrow:
   amslatex: '\mapsfrom'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftTeeArrow
+  character-name: LeftTeeArrow
   unicode-equivalent: "\u21A4"
   unicode-equivalent-name: LEFTWARDS ARROW FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+21A4
@@ -6523,7 +6523,7 @@ LeftTeeVector:
   amslatex: '\leftharpoonup |'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftTeeVector
+  character-name: LeftTeeVector
   unicode-equivalent: "\u295A"
   unicode-equivalent-name: LEFTWARDS HARPOON WITH BARB UP FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+295A
@@ -6535,7 +6535,7 @@ LeftTriangle:
   amslatex: '\triangleleft'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftTriangle
+  character-name: LeftTriangle
   unicode-equivalent: "\u22B2"
   unicode-equivalent-name: NORMAL SUBGROUP OF
   unicode-reference: https://www.compart.com/en/unicode/U+22B2
@@ -6547,7 +6547,7 @@ LeftTriangleBar:
   amslatex: '\triangleleft |'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftTriangleBar
+  character-name: LeftTriangleBar
   unicode-equivalent: "\u29CF"
   unicode-equivalent-name: LEFT TRIANGLE BESIDE VERTICAL BAR
   unicode-reference: https://www.compart.com/en/unicode/U+29CF
@@ -6559,7 +6559,7 @@ LeftTriangleEqual:
   amslatex: '\trianglelefteq'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftTriangleEqual
+  character-name: LeftTriangleEqual
   unicode-equivalent: "\u22B4"
   unicode-equivalent-name: NORMAL SUBGROUP OF OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+22B4
@@ -6571,7 +6571,7 @@ LeftUpDownVector:
   amslatex: '\stackrel{\upharpoonleft}{\downharpoonleft}' # In WMA, \overset instead \stackrel
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftUpDownVector
+  character-name: LeftUpDownVector
   unicode-equivalent: "\u2951"
   unicode-equivalent-name: UP BARB LEFT DOWN BARB LEFT HARPOON
   unicode-reference: https://www.compart.com/en/unicode/U+2951
@@ -6583,7 +6583,7 @@ LeftUpTeeVector:
   amslatex: '\underline{\upharpoonleft}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftUpTeeVector
+  character-name: LeftUpTeeVector
   unicode-equivalent: "\u2960"
   unicode-equivalent-name: UPWARDS HARPOON WITH BARB LEFT FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2960
@@ -6595,7 +6595,7 @@ LeftUpVector:
   amslatex: '\upharpoonleft'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftUpVector
+  character-name: LeftUpVector
   unicode-equivalent: "\u21BF"
   unicode-equivalent-name: UPWARDS HARPOON WITH BARB LEFTWARDS
   unicode-reference: https://www.compart.com/en/unicode/U+21BF
@@ -6607,7 +6607,7 @@ LeftUpVectorBar:
   amslatex: '\bar{\upharpoonleft}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftUpVectorBar
+  character-name: LeftUpVectorBar
   unicode-equivalent: "\u2958"
   unicode-equivalent-name: UPWARDS HARPOON WITH BARB LEFT TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2958
@@ -6619,7 +6619,7 @@ LeftVector:
   amslatex: '\leftharpoonup'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftVector
+  character-name: LeftVector
   unicode-equivalent: "\u21BC"
   unicode-equivalent-name: LEFTWARDS HARPOON WITH BARB UPWARDS
   unicode-reference: https://www.compart.com/en/unicode/U+21BC
@@ -6631,7 +6631,7 @@ LeftVectorBar:
   amslatex: '|\leftharpoonup'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftVectorBar
+  character-name: LeftVectorBar
   unicode-equivalent: "\u2952"
   unicode-equivalent-name: LEFTWARDS HARPOON WITH BARB UP TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2952
@@ -6653,7 +6653,7 @@ Less:
   ascii: "<"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Less
+  character-name: Less
 
 LessEqual:
   amslatex: '\le'
@@ -6661,7 +6661,7 @@ LessEqual:
   esc-alias: "<="
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: LessEqual
+  character-name: LessEqual
   unicode-equivalent: "\u2264"
   unicode-equivalent-name: LESS-THAN OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2264
@@ -6673,7 +6673,7 @@ LessEqualGreater:
   amslatex: '\lesseqgtr'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LessEqualGreater
+  character-name: LessEqualGreater
   unicode-equivalent: "\u22DA"
   unicode-equivalent-name: LESS-THAN EQUAL TO OR GREATER-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+22DA
@@ -6686,7 +6686,7 @@ LessFullEqual:
   ascii: '<=='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LessFullEqual
+  character-name: LessFullEqual
   unicode-equivalent: "\u2266"
   unicode-equivalent-name: LESS-THAN OVER EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2266
@@ -6699,7 +6699,7 @@ LessGreater:
   ascii: '<>'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LessGreater
+  character-name: LessGreater
   unicode-equivalent: "\u2276"
   unicode-equivalent-name: LESS-THAN OR GREATER-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+2276
@@ -6712,7 +6712,7 @@ LessLess:
   ascii: '<<'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LessLess
+  character-name: LessLess
   unicode-equivalent: "\u226A"
   unicode-equivalent-name: MUCH LESS-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+226A
@@ -6725,7 +6725,7 @@ LessSlantEqual:
   ascii: '<= '
   esc-alias: </
   has-unicode-inverse: false
-  operator-name: LessSlantEqual
+  character-name: LessSlantEqual
   is-letter-like: false
   unicode-equivalent: "\u2A7D"
   unicode-equivalent-name: LESS-THAN OR SLANTED EQUAL TO
@@ -6740,7 +6740,7 @@ LessTilde:
   esc-alias: <~
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LessTilde
+  character-name: LessTilde
   unicode-equivalent: "\u2272"
   unicode-equivalent-name: LESS-THAN OR EQUIVALENT TO
   unicode-reference: https://www.compart.com/en/unicode/U+2272
@@ -6810,7 +6810,7 @@ LongLeftArrow:
   esc-alias: <--
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LongLeftArrow
+  character-name: LongLeftArrow
   unicode-equivalent: "\u27F5"
   unicode-equivalent-name: LONG LEFTWARDS ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+27F5
@@ -6824,7 +6824,7 @@ LongLeftRightArrow:
   esc-alias: <-->
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LongLeftRightArrow
+  character-name: LongLeftRightArrow
   unicode-equivalent: "\u27F7"
   unicode-equivalent-name: LONG LEFT RIGHT ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+27F7
@@ -6838,7 +6838,7 @@ LongRightArrow:
   esc-alias: -->
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LongRightArrow
+  character-name: LongRightArrow
   unicode-equivalent: "\u27F6"
   unicode-equivalent-name: LONG RIGHTWARDS ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+27F6
@@ -6850,7 +6850,7 @@ LowerLeftArrow:
   amslatex: '\swarrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LowerLeftArrow
+  character-name: LowerLeftArrow
   unicode-equivalent: "\u2199"
   unicode-equivalent-name: SOUTH WEST ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2199
@@ -6862,7 +6862,7 @@ LowerRightArrow:
   amslatex: '\searrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LowerRightArrow
+  character-name: LowerRightArrow
   unicode-equivalent: "\u2198"
   unicode-equivalent-name: SOUTH EAST ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2198
@@ -6874,19 +6874,19 @@ Map:
   ascii: "/@"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Map
+  character-name: Map
 
 MapAll:
   ascii: "//@"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: MapAll
+  character-name: MapAll
 
 MapApply:
   ascii: "@@@"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: MapApply
+  character-name: MapApply
 
 MaxLimit:
   esc-alias: Mlim
@@ -6945,7 +6945,7 @@ MessageName:
   ascii: "::"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: MessageName
+  character-name: MessageName
 
 Mho:
   esc-alias: mho
@@ -6973,7 +6973,7 @@ Minus:
   ascii: "-"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Minus
+  character-name: Minus
   unicode-equivalent: "\u2212"
   unicode-equivalent-name: MINUS SIGN
   unicode-reference: https://www.compart.com/en/unicode/U+2212
@@ -6993,7 +6993,7 @@ MinusPlus:
   esc-alias: -+
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: MinusPlus
+  character-name: MinusPlus
   unicode-equivalent: "\u2213"
   unicode-equivalent-name: MINUS-OR-PLUS SIGN
   unicode-reference: https://www.compart.com/en/unicode/U+2213
@@ -7040,7 +7040,7 @@ Nand:
   esc-alias: nand
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Nand
+  character-name: Nand
   unicode-equivalent: "\u22BC"
   unicode-equivalent-name: NAND
   unicode-reference: https://www.compart.com/en/unicode/U+22BC
@@ -7100,7 +7100,7 @@ NestedGreaterGreater:
   amslatex: '\gg'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NestedGreaterGreater
+  character-name: NestedGreaterGreater
   unicode-equivalent: "\u2AA2"
   unicode-equivalent-name: DOUBLE NESTED GREATER-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+2AA2
@@ -7112,7 +7112,7 @@ NestedLessLess:
   amslatex: '\ll'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NestedLessLess
+  character-name: NestedLessLess
   unicode-equivalent: "\u2AA1"
   unicode-equivalent-name: DOUBLE NESTED LESS-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+2AA1
@@ -7156,14 +7156,14 @@ NonCommutativeMultiply:
   ascii: "**"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NonCommutativeMultiply
+  character-name: NonCommutativeMultiply
 
 Nor:
   amslatex: '\veebar'
   esc-alias: nor
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Nor
+  character-name: Nor
   unicode-equivalent: "\u22BD"
   unicode-equivalent-name: NOR
   unicode-reference: https://www.compart.com/en/unicode/U+22BD
@@ -7177,7 +7177,7 @@ Not:
   esc-alias: '!'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Not
+  character-name: Not
   unicode-equivalent-name: NOT SIGN
   unicode-equivalent: "\u00AC"
   unicode-reference: https://www.compart.com/en/unicode/U+00AC
@@ -7190,7 +7190,7 @@ NotCongruent:
   esc-alias: '!==='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotCongruent
+  character-name: NotCongruent
   unicode-equivalent: "\u2262"
   unicode-equivalent-name: NOT IDENTICAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2262
@@ -7202,7 +7202,7 @@ NotCupCap:
   amslatex: '\not{\stackrel{\smile}{\frown}}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotCupCap
+  character-name: NotCupCap
   unicode-equivalent: "\u226D"
   unicode-equivalent-name: NOT EQUIVALENT TO
   unicode-reference: https://www.compart.com/en/unicode/U+226D
@@ -7217,7 +7217,7 @@ NotDoubleVerticalBar:
   esc-alias: '!||'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotDoubleVerticalBar
+  character-name: NotDoubleVerticalBar
   unicode-equivalent: "\u2226"
   unicode-equivalent-name: NOT PARALLEL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2226
@@ -7230,7 +7230,7 @@ NotElement:
   esc-alias: '!el'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotElement
+  character-name: NotElement
   unicode-equivalent: "\u2209"
   unicode-equivalent-name: NOT AN ELEMENT OF
   unicode-reference: https://www.compart.com/en/unicode/U+2209
@@ -7244,7 +7244,7 @@ NotEqual:
   esc-alias: '!='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Unequal
+  character-name: Unequal
   unicode-equivalent: "\u2260"
   unicode-equivalent-name: NOT EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2260
@@ -7264,7 +7264,7 @@ NotExists:
   esc-alias: '!ex'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotExists
+  character-name: NotExists
   unicode-equivalent: "\u2204"
   unicode-equivalent-name: THERE DOES NOT EXIST
   unicode-reference: https://www.compart.com/en/unicode/U+2204
@@ -7278,7 +7278,7 @@ NotGreater:
   esc-alias: '!>'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotGreater
+  character-name: NotGreater
   unicode-equivalent: "\u226F"
   unicode-equivalent-name: NOT GREATER-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+226F
@@ -7292,7 +7292,7 @@ NotGreaterEqual:
   esc-alias: '!>='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotGreaterEqual
+  character-name: NotGreaterEqual
   unicode-equivalent: "\u2271"
   unicode-equivalent-name: NEITHER GREATER-THAN NOR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2271
@@ -7305,7 +7305,7 @@ NotGreaterFullEqual:
   ascii: '!>=='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotGreaterFullEqual
+  character-name: NotGreaterFullEqual
   unicode-equivalent: "\u2269"
   unicode-equivalent-name: GREATER-THAN BUT NOT EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2269
@@ -7318,7 +7318,7 @@ NotGreaterGreater:
   ascii: '!>>'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotGreaterGreater
+  character-name: NotGreaterGreater
   unicode-equivalent: "\uF427"
   wl-reference: https://reference.wolfram.com/language/ref/character/NotGreaterGreater.html
   wl-unicode: "\uF427"
@@ -7328,7 +7328,7 @@ NotGreaterLess:
   ascii: '!><'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotGreaterLess
+  character-name: NotGreaterLess
   unicode-equivalent: "\u2279"
   unicode-equivalent-name: NEITHER GREATER-THAN NOR LESS-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+2279
@@ -7350,7 +7350,7 @@ NotGreaterTilde:
   esc-alias: '!>~'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotGreaterTilde
+  character-name: NotGreaterTilde
   unicode-equivalent: "\u2275"
   unicode-equivalent-name: NEITHER GREATER-THAN NOR EQUIVALENT TO
   unicode-reference: https://www.compart.com/en/unicode/U+2275
@@ -7375,7 +7375,7 @@ NotLeftTriangle:
   amslatex: '\ntriangleleft'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotLeftTriangle
+  character-name: NotLeftTriangle
   unicode-equivalent: "\u22EA"
   unicode-equivalent-name: NOT NORMAL SUBGROUP OF
   unicode-reference: https://www.compart.com/en/unicode/U+22EA
@@ -7393,7 +7393,7 @@ NotLeftTriangleEqual:
   amslatex: '\ntrianglelefteq'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotLeftTriangleEqual
+  character-name: NotLeftTriangleEqual
   unicode-equivalent: "\u22EC"
   unicode-equivalent-name: NOT NORMAL SUBGROUP OF OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+22EC
@@ -7407,7 +7407,7 @@ NotLess:
   esc-alias: '!<'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotLess
+  character-name: NotLess
   unicode-equivalent: "\u226E"
   unicode-equivalent-name: NOT LESS-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+226E
@@ -7421,7 +7421,7 @@ NotLessEqual:
   esc-alias: '!<='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotLessEqual
+  character-name: NotLessEqual
   unicode-equivalent: "\u2270"
   unicode-equivalent-name: NEITHER LESS-THAN NOR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2270
@@ -7434,7 +7434,7 @@ NotLessFullEqual:
   ascii: '!<=='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotLessFullEqual
+  character-name: NotLessFullEqual
   unicode-equivalent: "\u2268"
   unicode-equivalent-name: LESS-THAN BUT NOT EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2268
@@ -7447,7 +7447,7 @@ NotLessGreater:
   ascii: '!<>'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotLessGreater
+  character-name: NotLessGreater
   unicode-equivalent: "\u2278"
   unicode-equivalent-name: NEITHER LESS-THAN NOR GREATER-THAN
   unicode-reference: https://www.compart.com/en/unicode/U+2278
@@ -7476,7 +7476,7 @@ NotLessTilde:
   esc-alias: '!<~'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotLessTilde
+  character-name: NotLessTilde
   unicode-equivalent: "\u2274"
   unicode-equivalent-name: NEITHER LESS-THAN NOR EQUIVALENT TO
   unicode-reference: https://www.compart.com/en/unicode/U+2274
@@ -7500,7 +7500,7 @@ NotPrecedes:
   amslatex: '\nprec'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotPrecedes
+  character-name: NotPrecedes
   unicode-equivalent: "\u2280"
   unicode-equivalent-name: DOES NOT PRECEDE
   unicode-reference: https://www.compart.com/en/unicode/U+2280
@@ -7518,7 +7518,7 @@ NotPrecedesSlantEqual:
   amslatex: '\not{\preccurlyeq}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotPrecedesSlantEqual
+  character-name: NotPrecedesSlantEqual
   unicode-equivalent: "\u22E0"
   unicode-equivalent-name: DOES NOT PRECEDE OR EQUAL
   unicode-reference: https://www.compart.com/en/unicode/U+22E0
@@ -7530,7 +7530,7 @@ NotPrecedesTilde:
   amslatex: '\not{\precsim}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotPrecedesTilde
+  character-name: NotPrecedesTilde
   unicode-equivalent: "\u22E8"
   unicode-equivalent-name: PRECEDES BUT NOT EQUIVALENT TO
   unicode-reference: https://www.compart.com/en/unicode/U+22E8
@@ -7543,7 +7543,7 @@ NotReverseElement:
   esc-alias: '!mem'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotReverseElement
+  character-name: NotReverseElement
   unicode-equivalent: "\u220C"
   unicode-equivalent-name: DOES NOT CONTAIN AS MEMBER
   unicode-reference: https://www.compart.com/en/unicode/U+220C
@@ -7555,7 +7555,7 @@ NotRightTriangle:
   amslatex: '\ntriangleright'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotRightTriangle
+  character-name: NotRightTriangle
   unicode-equivalent: "\u22EB"
   unicode-equivalent-name: DOES NOT CONTAIN AS NORMAL SUBGROUP
   unicode-reference: https://www.compart.com/en/unicode/U+22EB
@@ -7573,7 +7573,7 @@ NotRightTriangleEqual:
   amslatex: '\ntrianglerighteq'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotRightTriangleEqual
+  character-name: NotRightTriangleEqual
   unicode-equivalent: "\u22ED"
   unicode-equivalent-name: DOES NOT CONTAIN AS NORMAL SUBGROUP OR EQUAL
   unicode-reference: https://www.compart.com/en/unicode/U+22ED
@@ -7591,7 +7591,7 @@ NotSquareSubsetEqual:
   amslatex: '\not{\sqsubseteq}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotSquareSubsetEqual
+  character-name: NotSquareSubsetEqual
   unicode-equivalent: "\u22E2"
   unicode-equivalent-name: NOT SQUARE IMAGE OF OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+22E2
@@ -7609,7 +7609,7 @@ NotSquareSuperset:
 NotSquareSupersetEqual:
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotSquareSupersetEqual
+  character-name: NotSquareSupersetEqual
   unicode-equivalent: "\u22E3"
   unicode-equivalent-name: NOT SQUARE ORIGINAL OF OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+22E3
@@ -7622,7 +7622,7 @@ NotSubset:
   esc-alias: '!sub'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotSubset
+  character-name: NotSubset
   unicode-equivalent: "\u2284"
   unicode-equivalent-name: NOT A SUBSET OF
   unicode-reference: https://www.compart.com/en/unicode/U+2284
@@ -7635,7 +7635,7 @@ NotSubsetEqual:
   esc-alias: '!sub='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotSubsetEqual
+  character-name: NotSubsetEqual
   unicode-equivalent: "\u2288"
   unicode-equivalent-name: NEITHER A SUBSET OF NOR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2288
@@ -7647,7 +7647,7 @@ NotSucceeds:
   amslatex: '\nsucc'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotSucceeds
+  character-name: NotSucceeds
   unicode-equivalent: "\u2281"
   unicode-equivalent-name: DOES NOT SUCCEED
   unicode-reference: https://www.compart.com/en/unicode/U+2281
@@ -7657,7 +7657,7 @@ NotSucceeds:
 
 NotSucceedsEqual:
   has-unicode-inverse: false
-  operator-name: NotSucceedsEqual
+  character-name: NotSucceedsEqual
   is-letter-like: false
   wl-reference: https://reference.wolfram.com/language/ref/character/NotSucceedsEqual.html
   wl-unicode: "\uF42D"
@@ -7666,7 +7666,7 @@ NotSucceedsSlantEqual:
   amslatex: '\not{\succeq}'  # in WMA, \succurlyeq, typo?
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotSucceedsSlantEqual
+  character-name: NotSucceedsSlantEqual
   unicode-equivalent: "\u22E1"
   unicode-equivalent-name: DOES NOT SUCCEED OR EQUAL
   unicode-reference: https://www.compart.com/en/unicode/U+22E1
@@ -7678,7 +7678,7 @@ NotSucceedsTilde:
   amslatex: '\not{\succsim}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotSucceedsTilde
+  character-name: NotSucceedsTilde
   unicode-equivalent: "\u22E9"
   unicode-equivalent-name: SUCCEEDS BUT NOT EQUIVALENT TO
   unicode-reference: https://www.compart.com/en/unicode/U+22E9
@@ -7691,7 +7691,7 @@ NotSuperset:
   esc-alias: '!sup'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotSuperset
+  character-name: NotSuperset
   unicode-equivalent: "\u2285"
   unicode-equivalent-name: NOT A SUPERSET OF
   unicode-reference: https://www.compart.com/en/unicode/U+2285
@@ -7704,7 +7704,7 @@ NotSupersetEqual:
   esc-alias: '!sup='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotSupersetEqual
+  character-name: NotSupersetEqual
   unicode-equivalent: "\u2289"
   unicode-equivalent-name: NEITHER A SUPERSET OF NOR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2289
@@ -7717,7 +7717,7 @@ NotTilde:
   esc-alias: '!~'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotTilde
+  character-name: NotTilde
   unicode-equivalent: "\u2241"
   unicode-equivalent-name: NOT TILDE
   unicode-reference: https://www.compart.com/en/unicode/U+2241
@@ -7730,7 +7730,7 @@ NotTildeEqual:
   esc-alias: '!~='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotTildeEqual
+  character-name: NotTildeEqual
   unicode-equivalent: "\u2244"
   unicode-equivalent-name: NOT ASYMPTOTICALLY EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2244
@@ -7743,7 +7743,7 @@ NotTildeFullEqual:
   esc-alias: '!~=='
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotTildeFullEqual
+  character-name: NotTildeFullEqual
   unicode-equivalent: "\u2247"
   unicode-equivalent-name: NEITHER APPROXIMATELY NOR ACTUALLY EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2247
@@ -7756,7 +7756,7 @@ NotTildeTilde:
   esc-alias: '!~~'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: NotTildeTilde
+  character-name: NotTildeTilde
   unicode-equivalent: "\u2249"
   unicode-equivalent-name: NOT ALMOST EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2249
@@ -7945,7 +7945,7 @@ Optional:
   ascii: ":"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Optional
+  character-name: Optional
 
 Or:
   amslatex: '\vert'  # Also $\\lor$
@@ -7953,7 +7953,7 @@ Or:
   esc-alias: '||'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Or
+  character-name: Or
   unicode-equivalent: "\u2228"
   unicode-equivalent-name: LOGICAL OR
   unicode-reference: https://www.compart.com/en/unicode/U+2228
@@ -8040,14 +8040,14 @@ Pattern:
   ascii: ":"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Pattern
+  character-name: Pattern
 
 # See also RawQuestion
 PatternTest:
   ascii: "?"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: PatternTest
+  character-name: PatternTest
 
 PermutationProduct:
   has-unicode-inverse: true
@@ -8062,7 +8062,7 @@ Perpendicular:
   amslatex: '\perp'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Perpendicular
+  character-name: Perpendicular
   unicode-equivalent: "\u27C2"
   unicode-equivalent-name: PERPENDICULAR
   unicode-reference: https://www.compart.com/en/unicode/U+27C2
@@ -8124,7 +8124,7 @@ Plus:
   ascii: "+"
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Plus
+  character-name: Plus
   unicode-equivalent-name: PLUS SIGN
   wl-unicode: "+"
   wl-unicode-name: PLUS SIGN
@@ -8156,13 +8156,13 @@ Postfix:
   ascii: "//"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Postfix
+  character-name: Postfix
 
 Power:
   ascii: "^"
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Power
+  character-name: Power
   unicode-equivalent-name: CIRCUMFLEX ACCENT
   wl-unicode: "^"
   wl-unicode-name: CIRCUMFLEX ACCENT
@@ -8171,13 +8171,13 @@ PreIncrement:
   ascii: "++"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: PreIncrement
+  character-name: PreIncrement
 
 Precedes:
   amslatex: '\prec'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Precedes
+  character-name: Precedes
   unicode-equivalent: "\u227A"
   unicode-equivalent-name: PRECEDES
   unicode-reference: https://www.compart.com/en/unicode/U+227A
@@ -8189,7 +8189,7 @@ PrecedesEqual:
   amslatex: '\preceq'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: PrecedesEqual
+  character-name: PrecedesEqual
   unicode-equivalent: "\u2AAF"
   unicode-equivalent-name: PRECEDES ABOVE SINGLE-LINE EQUALS SIGN
   unicode-reference: https://www.compart.com/en/unicode/U+2AAF
@@ -8201,7 +8201,7 @@ PrecedesSlantEqual:
   amslatex: '\preccurlyeq' # WMA reports \precurlyeq, typo?
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: PrecedesSlantEqual
+  character-name: PrecedesSlantEqual
   unicode-equivalent: "\u227C"
   unicode-equivalent-name: PRECEDES OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+227C
@@ -8213,7 +8213,7 @@ PrecedesTilde:
   amslatex: '\precsim'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: PrecedesTilde
+  character-name: PrecedesTilde
   unicode-equivalent: "\u227E"
   unicode-equivalent-name: PRECEDES OR EQUIVALENT TO
   unicode-reference: https://www.compart.com/en/unicode/U+227E
@@ -8243,7 +8243,7 @@ Product:
   esc-alias: prod
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Product
+  character-name: Product
   unicode-equivalent: "\u220F"
   unicode-equivalent-name: N-ARY PRODUCT
   unicode-reference: https://www.compart.com/en/unicode/U+220F
@@ -8255,7 +8255,7 @@ Proportion:
   ascii: '::'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Proportion
+  character-name: Proportion
   unicode-equivalent: "\u2237"
   unicode-equivalent-name: PROPORTION
   unicode-reference: https://www.compart.com/en/unicode/U+2237
@@ -8268,7 +8268,7 @@ Proportional:
   esc-alias: prop
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Proportional
+  character-name: Proportional
   unicode-equivalent: "\u221D"
   unicode-equivalent-name: PROPORTIONAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+221D
@@ -8291,13 +8291,13 @@ Put:
   ascii: ">>"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Put
+  character-name: Put
 
 PutAppend:
   ascii: ">>>"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: PutAppend
+  character-name: PutAppend
 
 QuarterNote:
   has-unicode-inverse: false
@@ -8313,7 +8313,7 @@ QuestionQuestion:
   ascii: "??"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: QuestionQuestion
+  character-name: QuestionQuestion
 
 RHacek:
   ascii: 'rv'
@@ -8396,7 +8396,7 @@ RawGreater:
   ascii: ">"
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Greater
+  character-name: Greater
   unicode-equivalent-name: GREATER-THAN SIGN
   wl-reference: https://reference.wolfram.com/language/ref/character/RawGreater.html
   wl-unicode: "\u003e"
@@ -8406,7 +8406,7 @@ RawLeftBrace:
   ascii: "{"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: LeftList
+  character-name: LeftList
   wl-reference: https://reference.wolfram.com/language/ref/character/RawLeftBrace.html
   wl-unicode: "\u007B"
   wl-unicode-name: RawLeftBrace
@@ -8597,25 +8597,25 @@ Repeated:
   ascii: ".."
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Repeated
+  character-name: Repeated
 
 RepeatedNull:
   ascii: "..."
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RepeatedNull
+  character-name: RepeatedNull
 
 ReplaceAll:
   ascii: "/."
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: ReplaceAll
+  character-name: ReplaceAll
 
 ReplaceRepeated:
   ascii: "//."
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: ReplaceRepeated
+  character-name: ReplaceRepeated
 
 ReturnIndicator:
   esc-alias: ret
@@ -8651,7 +8651,7 @@ ReverseElement:
   esc-alias: mem
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: ReverseElement
+  character-name: ReverseElement
   unicode-equivalent: "\u220B"
   unicode-equivalent-name: CONTAINS AS MEMBER
   unicode-reference: https://www.compart.com/en/unicode/U+220B
@@ -8663,7 +8663,7 @@ ReverseEquilibrium:
   amslatex: '\leftrightharpoons'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: ReverseEquilibrium
+  character-name: ReverseEquilibrium
   unicode-equivalent: "\u21CB"
   unicode-equivalent-name: LEFTWARDS HARPOON OVER RIGHTWARDS HARPOON
   unicode-reference: https://www.compart.com/en/unicode/U+21CB
@@ -8686,7 +8686,7 @@ ReverseUpEquilibrium:
   amslatex: '\downharpoonleft\upharpoonright' # in wma, \downharpoon\upharpoon
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: ReverseUpEquilibrium
+  character-name: ReverseUpEquilibrium
   unicode-equivalent: "\u296F"
   unicode-equivalent-name: DOWNWARDS HARPOON WITH BARB LEFT BESIDE UPWARDS HARPOON WITH BARB RIGHT
   unicode-reference: https://www.compart.com/en/unicode/U+296F
@@ -8736,7 +8736,7 @@ RightArrow:
   esc-alias: ' ->'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightArrow
+  character-name: RightArrow
   unicode-equivalent: "\u2192"
   unicode-equivalent-name: RIGHTWARDS ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2192
@@ -8749,7 +8749,7 @@ RightArrowBar:
   ascii: "->|"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightArrowBar
+  character-name: RightArrowBar
   unicode-equivalent: "\u21E5"
   unicode-equivalent-name: RIGHTWARDS ARROW TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+21E5
@@ -8761,7 +8761,7 @@ RightArrowLeftArrow:
   amslatex: '\rightleftarrows'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightArrowLeftArrow
+  character-name: RightArrowLeftArrow
   unicode-equivalent: "\u21C4"
   unicode-equivalent-name: RIGHTWARDS ARROW OVER LEFTWARDS ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21C4
@@ -8776,7 +8776,7 @@ RightAssociation:
   esc-alias: '|>'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightAssociation
+  character-name: RightAssociation
   wl-reference: https://reference.wolfram.com/language/ref/character/RightAssociation.html
   wl-unicode: "\uF114"
 
@@ -8797,7 +8797,7 @@ RightCeiling:
   esc-alias: rc
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightCeiling
+  character-name: RightCeiling
   unicode-equivalent: "\u2309"
   unicode-equivalent-name: RIGHT CEILING
   unicode-reference: https://www.compart.com/en/unicode/U+2309
@@ -8809,14 +8809,14 @@ RightComposition:
   ascii: "/*"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightComposition
+  character-name: RightComposition
 
 # Closing part of "Part[] operator
 RightDoubleBracket:
   esc-alias: ']]'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightDoubleBracket
+  character-name: RightDoubleBracket
   unicode-equivalent: "\u301B"
   unicode-equivalent-name: RIGHT WHITE SQUARE BRACKET
   wl-reference: https://reference.wolfram.com/language/ref/character/RightDoubleBracket.html
@@ -8828,7 +8828,7 @@ RightDoubleBracketingBar:
   ascii: "||"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightDoubleBracketingBar
+  character-name: RightDoubleBracketingBar
   unicode-equivalent: "\u2016"
   unicode-equivalent-name: DOUBLE VERTICAL LINE
   unicode-reference: https://www.compart.com/en/unicode/U+2016
@@ -8839,7 +8839,7 @@ RightDownTeeVector:
   amslatex: '\bar{\downharpoonright}' # WMA \bar{doenharpoonright}, maybe a typo.
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightDownTeeVector
+  character-name: RightDownTeeVector
   unicode-equivalent: "\u295D"
   unicode-equivalent-name: DOWNWARDS HARPOON WITH BARB RIGHT FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+295D
@@ -8851,7 +8851,7 @@ RightDownVector:
   amslatex: '\underline{\downharpoonright}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightDownVector
+  character-name: RightDownVector
   unicode-equivalent: "\u21C2"
   unicode-equivalent-name: DOWNWARDS HARPOON WITH BARB RIGHTWARDS
   unicode-reference: https://www.compart.com/en/unicode/U+21C2
@@ -8862,7 +8862,7 @@ RightDownVector:
 RightDownVectorBar:
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightDownVectorBar
+  character-name: RightDownVectorBar
   unicode-equivalent: "\u2955"
   unicode-equivalent-name: DOWNWARDS HARPOON WITH BARB RIGHT TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2955
@@ -8874,7 +8874,7 @@ RightFloor:
   esc-alias: rf
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightFloor
+  character-name: RightFloor
   unicode-equivalent: "\u230B"
   unicode-equivalent-name: RIGHT FLOOR
   unicode-reference: https://www.compart.com/en/unicode/U+230B
@@ -8897,7 +8897,7 @@ RightList:
   ascii: "}}"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightList
+  character-name: RightList
 
 RightModified:
   esc-alias: ']'
@@ -8930,7 +8930,7 @@ RightTee:
   ascii: '|-'
   esc-alias: rT
   has-unicode-inverse: false
-  operator-name: RightTee
+  character-name: RightTee
   is-letter-like: false
   unicode-equivalent: "\u22A2"
   unicode-equivalent-name: RIGHT TACK
@@ -8943,7 +8943,7 @@ RightTeeArrow:
   amslatex: '\vdash'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightTeeArrow
+  character-name: RightTeeArrow
   unicode-equivalent: "\u21A6"
   unicode-equivalent-name: RIGHTWARDS ARROW FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+21A6
@@ -8955,7 +8955,7 @@ RightTeeVector:
   amslatex: '|\rightharpoonup'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightTeeVector
+  character-name: RightTeeVector
   unicode-equivalent: "\u295B"
   unicode-equivalent-name: RIGHTWARDS HARPOON WITH BARB UP FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+295B
@@ -8967,7 +8967,7 @@ RightTriangle:
   amslatex: '\triangleright'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightTriangle
+  character-name: RightTriangle
   unicode-equivalent: "\u22B3"
   unicode-equivalent-name: CONTAINS AS NORMAL SUBGROUP
   unicode-reference: https://www.compart.com/en/unicode/U+22B3
@@ -8979,7 +8979,7 @@ RightTriangleBar:
   amslatex: '|\triangleright'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightTriangleBar
+  character-name: RightTriangleBar
   unicode-equivalent: "\u29D0"
   unicode-equivalent-name: VERTICAL BAR BESIDE RIGHT TRIANGLE
   unicode-reference: https://www.compart.com/en/unicode/U+29D0
@@ -8991,7 +8991,7 @@ RightTriangleEqual:
   amslatex: '\trianglerighteq'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightTriangleEqual
+  character-name: RightTriangleEqual
   unicode-equivalent: "\u22B5"
   unicode-equivalent-name: CONTAINS AS NORMAL SUBGROUP OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+22B5
@@ -9002,7 +9002,7 @@ RightTriangleEqual:
 RightUpDownVector:
   amslatex: '\stackrel{\upharpoonright}{\downharpoonright}'
   has-unicode-inverse: false
-  operator-name: RightUpDownVector
+  character-name: RightUpDownVector
   is-letter-like: false
   unicode-equivalent: "\u294F"
   unicode-equivalent-name: UP BARB RIGHT DOWN BARB RIGHT HARPOON
@@ -9015,7 +9015,7 @@ RightUpTeeVector:
   amslatex: '\underline{\upharpoonright}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightUpTeeVector
+  character-name: RightUpTeeVector
   unicode-equivalent: "\u295C"
   unicode-equivalent-name: UPWARDS HARPOON WITH BARB RIGHT FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+295C
@@ -9027,7 +9027,7 @@ RightUpVector:
   amslatex: '\upharpoonright'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightUpVector
+  character-name: RightUpVector
   unicode-equivalent: "\u21BE"
   unicode-equivalent-name: UPWARDS HARPOON WITH BARB RIGHTWARDS
   unicode-reference: https://www.compart.com/en/unicode/U+21BE
@@ -9039,7 +9039,7 @@ RightUpVectorBar:
   amslatex: '\bar{\upharpoonright}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightUpVectorBar
+  character-name: RightUpVectorBar
   unicode-equivalent: "\u2954"
   unicode-equivalent-name: UPWARDS HARPOON WITH BARB RIGHT TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2954
@@ -9052,7 +9052,7 @@ RightVector:
   esc-alias: vec
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightVector
+  character-name: RightVector
   unicode-equivalent: "\u21C0"
   unicode-equivalent-name: RIGHTWARDS HARPOON WITH BARB UPWARDS
   unicode-reference: https://www.compart.com/en/unicode/U+21C0
@@ -9064,7 +9064,7 @@ RightVectorBar:
   amslatex: '\rightharpoonup |'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RightVectorBar
+  character-name: RightVectorBar
   unicode-equivalent: "\u2953"
   unicode-equivalent-name: RIGHTWARDS HARPOON WITH BARB UP TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2953
@@ -9077,7 +9077,7 @@ RoundImplies:
   amslatex: '\text{RoundImplies}[a,b]'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: RoundImplies
+  character-name: RoundImplies
   unicode-equivalent: "\u2970"
   unicode-equivalent-name: RIGHT DOUBLE ARROW WITH ROUNDED HEAD
   unicode-reference: https://www.compart.com/en/unicode/U+2970
@@ -9098,7 +9098,7 @@ Rule:
   esc-alias: "->"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Rule
+  character-name: Rule
   unicode-equivalent: "\u21FE"
   unicode-equivalent-name: RIGHTWARDS OPEN-HEADED ARROW
   unicode-block: Arrows
@@ -9111,7 +9111,7 @@ RuleDelayed:
   ascii: ":>"
   esc-alias: ":>"
   has-unicode-inverse: true
-  operator-name: RuleDelayed
+  character-name: RuleDelayed
   is-letter-like: false
   unicode-equivalent: "\u29F4"
   unicode-equivalent-name: RULE-DELAYED
@@ -9167,7 +9167,7 @@ SameQ:
   ascii: "==="
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SameQ
+  character-name: SameQ
 
 Sampi:
   esc-alias: sa
@@ -9845,7 +9845,7 @@ Set:
   ascii: "="
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Set
+  character-name: Set
   unicode-equivalent-name: EQUALS SIGN
   wl-unicode: "="
   wl-unicode-name: EQUALS SIGN
@@ -9854,7 +9854,7 @@ SetDelayed:
   ascii: ":="
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SetDelayed
+  character-name: SetDelayed
 
 Sharp:
   has-unicode-inverse: false
@@ -9941,20 +9941,20 @@ SkeletonIndicator:
 #   ascii: "#"
 #   has-unicode-inverse: false
 #   is-letter-like: false
-#   operator-name: Slot
+#   character-name: Slot
 
 # SlotSequence:
 #   ascii: "##"
 #   has-unicode-inverse: false
 #   is-letter-like: false
-#   operator-name: SlotSequence
+#   character-name: SlotSequence
 
 SmallCircle:
   amslatex: '\circ'
   esc-alias: sc
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: "SmallCircle"
+  character-name: "SmallCircle"
   unicode-equivalent: "\u2218"
   unicode-equivalent-name: RING OPERATOR
   unicode-reference: https://www.compart.com/en/unicode/U+2218
@@ -9994,7 +9994,7 @@ Span:
   ascii: ";;"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Span
+  character-name: Span
 
 SpanFromAbove:
   esc-alias: sfa
@@ -10042,7 +10042,7 @@ Sqrt:
   esc-alias: sqrt
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Sqrt
+  character-name: Sqrt
   unicode-equivalent: "\u221A"
   unicode-equivalent-name: SQUARE ROOT
   unicode-reference: https://www.compart.com/en/unicode/U+221A
@@ -10055,7 +10055,7 @@ Square:
   esc-alias: sq
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Square
+  character-name: Square
   unicode-equivalent: "\u25AB"
   unicode-equivalent-name: WHITE SMALL SQUARE
   unicode-reference: https://www.compart.com/en/unicode/U+25AB
@@ -10066,7 +10066,7 @@ SquareIntersection:
   amslatex: '\sqcap'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SquareIntersection
+  character-name: SquareIntersection
   unicode-equivalent: "\u2293"
   unicode-equivalent-name: SQUARE CAP
   unicode-reference: https://www.compart.com/en/unicode/U+2293
@@ -10078,7 +10078,7 @@ SquareSubset:
   amslatex: '\sqsubset'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SquareSubset
+  character-name: SquareSubset
   unicode-equivalent: "\u228F"
   unicode-equivalent-name: SQUARE IMAGE OF
   unicode-reference: https://www.compart.com/en/unicode/U+228F
@@ -10090,7 +10090,7 @@ SquareSubsetEqual:
   amslatex: '\sqsubseteq'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SquareSubsetEqual
+  character-name: SquareSubsetEqual
   unicode-equivalent: "\u2291"
   unicode-equivalent-name: SQUARE IMAGE OF OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2291
@@ -10102,7 +10102,7 @@ SquareSuperset:
   amslatex: '\sqsupset'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SquareSuperset
+  character-name: SquareSuperset
   unicode-equivalent: "\u2290"
   unicode-equivalent-name: SQUARE ORIGINAL OF
   unicode-reference: https://www.compart.com/en/unicode/U+2290
@@ -10114,7 +10114,7 @@ SquareSupersetEqual:
   amslatex: '\sqsupseteq'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SquareSupersetEqual
+  character-name: SquareSupersetEqual
   unicode-equivalent: "\u2292"
   unicode-equivalent-name: SQUARE ORIGINAL OF OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2292
@@ -10126,7 +10126,7 @@ SquareUnion:
   amslatex: '\sqcup'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SquareUnion
+  character-name: SquareUnion
   unicode-equivalent: "\u2294"
   unicode-equivalent-name: SQUARE CUP
   unicode-reference: https://www.compart.com/en/unicode/U+2294
@@ -10139,7 +10139,7 @@ Star:
   esc-alias: star
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: "Star"
+  character-name: "Star"
   unicode-equivalent: "\u22C6"
   unicode-equivalent-name: STAR OPERATOR
   unicode-reference: https://www.compart.com/en/unicode/U+22C6
@@ -10170,20 +10170,20 @@ StringExpression:
   ascii: "~~"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: StringExpression
+  character-name: StringExpression
 
 StringJoin:
   ascii: "<>"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: StringJoin
+  character-name: StringJoin
 
 Subset:
   amslatex: '\subset'
   esc-alias: sub
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Subset
+  character-name: Subset
   unicode-equivalent: "\u2282"
   unicode-equivalent-name: SUBSET OF
   unicode-reference: https://www.compart.com/en/unicode/U+2282
@@ -10196,7 +10196,7 @@ SubsetEqual:
   esc-alias: sub=
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SubsetEqual
+  character-name: SubsetEqual
   unicode-equivalent: "\u2286"
   unicode-equivalent-name: SUBSET OF OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2286
@@ -10208,7 +10208,7 @@ SubtractFrom:
   ascii: "-="
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SubtractFrom
+  character-name: SubtractFrom
 
 Succeeds:
   amslatex: '\succ'
@@ -10217,7 +10217,7 @@ Succeeds:
   unicode-equivalent: "\u227B"
   unicode-equivalent-name: SUCCEEDS
   unicode-reference: https://www.compart.com/en/unicode/U+227B
-  operator-name: Succeeds
+  character-name: Succeeds
   wl-reference: https://reference.wolfram.com/language/ref/character/Succeeds.html
   wl-unicode: "\u227B"
   wl-unicode-name: SUCCEEDS
@@ -10226,7 +10226,7 @@ SucceedsEqual:
   amslatex: '\succeq'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SucceedsEqual
+  character-name: SucceedsEqual
   unicode-equivalent: "\u2AB0"
   unicode-equivalent-name: SUCCEEDS ABOVE SINGLE-LINE EQUALS SIGN
   unicode-reference: https://www.compart.com/en/unicode/U+2AB0
@@ -10238,7 +10238,7 @@ SucceedsSlantEqual:
   amslatex: '\succeq'       # In WMA `$\succurlyeq`
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SucceedsSlantEqual
+  character-name: SucceedsSlantEqual
   unicode-equivalent: "\u227D"
   unicode-equivalent-name: SUCCEEDS OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+227D
@@ -10250,7 +10250,7 @@ SucceedsTilde:
   amslatex: '\succsim'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SucceedsTilde
+  character-name: SucceedsTilde
   unicode-equivalent: "\u227F"
   unicode-equivalent-name: SUCCEEDS OR EQUIVALENT TO
   unicode-reference: https://www.compart.com/en/unicode/U+227F
@@ -10263,7 +10263,7 @@ SuchThat:
   esc-alias: st
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SuchThat
+  character-name: SuchThat
   unicode-equivalent: "\u220D"
   unicode-equivalent-name: SMALL CONTAINS AS MEMBER
   unicode-reference: https://www.compart.com/en/unicode/U+220D
@@ -10276,7 +10276,7 @@ Sum:
   esc-alias: sum
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Sum
+  character-name: Sum
   unicode-equivalent: "\u2211"
   unicode-equivalent-name: N-ARY SUMMATION
   unicode-reference: https://www.compart.com/en/unicode/U+2211
@@ -10289,7 +10289,7 @@ Superset:
   esc-alias: sup
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Superset
+  character-name: Superset
   unicode-equivalent: "\u2283"
   unicode-equivalent-name: SUPERSET OF
   unicode-reference: https://www.compart.com/en/unicode/U+2283
@@ -10302,7 +10302,7 @@ SupersetEqual:
   esc-alias: sup=
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: SupersetEqual
+  character-name: SupersetEqual
   unicode-equivalent: "\u2287"
   unicode-equivalent-name: SUPERSET OF OR EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2287
@@ -10345,7 +10345,7 @@ TagSet:
   ascii: "/:"
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: TagSet
+  character-name: TagSet
 
 Tau:
   amslatex: '\tau'
@@ -10388,7 +10388,7 @@ Therefore:
   esc-alias: tf
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Therefore
+  character-name: Therefore
   unicode-equivalent: "\u2234"
   unicode-equivalent-name: THEREFORE
   unicode-reference: https://www.compart.com/en/unicode/U+2234
@@ -10442,7 +10442,7 @@ Tilde:
   esc-alias: '~'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Tilde
+  character-name: Tilde
   # Since we have an esc-alias, we add wl-unicode for the checker to work.
   unicode-equivalent: "\u223c"
   wl-reference: https://reference.wolfram.com/language/ref/character/Tilde.html
@@ -10455,7 +10455,7 @@ TildeEqual:
   esc-alias: ~=
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: TildeEqual
+  character-name: TildeEqual
   unicode-equivalent: "\u2243"
   unicode-equivalent-name: ASYMPTOTICALLY EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2243
@@ -10468,7 +10468,7 @@ TildeFullEqual:
   esc-alias: ~==
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: TildeFullEqual
+  character-name: TildeFullEqual
   unicode-equivalent: "\u2245"
   unicode-equivalent-name: APPROXIMATELY EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2245
@@ -10481,7 +10481,7 @@ TildeTilde:
   esc-alias: ~~
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: TildeTilde
+  character-name: TildeTilde
   unicode-equivalent: "\u2248"
   unicode-equivalent-name: ALMOST EQUAL TO
   unicode-reference: https://www.compart.com/en/unicode/U+2248
@@ -10495,7 +10495,7 @@ Times:
   esc-alias: '*'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Times
+  character-name: Times
   unicode-equivalent: "\xD7"
   unicode-equivalent-name: MULTIPLICATION SIGN
   wl-reference: https://reference.wolfram.com/language/ref/character/Times.html
@@ -10506,7 +10506,7 @@ TimesBy:
   ascii: "*="
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: TimesBy
+  character-name: TimesBy
 
 Trademark:
   esc-alias: tm
@@ -10523,7 +10523,7 @@ Transpose:
   esc-alias: tr
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: Transpose
+  character-name: Transpose
   unicode-equivalent: "\u1D40"
   unicode-equivalent-name: MODIFIER LETTER CAPITAL T
   wl-reference: https://reference.wolfram.com/language/ref/character/Transpose.html
@@ -10646,7 +10646,7 @@ UndirectedEdge:
   esc-alias: ue
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: UndirectedEdge
+  character-name: UndirectedEdge
   unicode-equivalent: "\u2194"
   unicode-equivalent-name: LEFT RIGHT ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2194
@@ -10657,14 +10657,14 @@ UnsameQ:
   ascii: "=!="
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UnsameQ
+  character-name: UnsameQ
 
 Union:
   amslatex: '\cup'
   esc-alias: un
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Union
+  character-name: Union
   unicode-equivalent: "\u22C3"
   unicode-equivalent-name: N-ARY UNION
   unicode-reference: https://www.compart.com/en/unicode/U+22C3
@@ -10676,7 +10676,7 @@ UnionPlus:
   amslatex: '\uplus'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UnionPlus
+  character-name: UnionPlus
   unicode-equivalent: "\u228E"
   unicode-equivalent-name: MULTISET UNION
   unicode-reference: https://www.compart.com/en/unicode/U+228E
@@ -10688,13 +10688,13 @@ Unset:
   ascii: "=."
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Unset
+  character-name: Unset
 
 UpArrow:
   amslatex: '\uparrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpArrow
+  character-name: UpArrow
   unicode-equivalent: "\u2191"
   unicode-equivalent-name: UPWARDS ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2191
@@ -10706,7 +10706,7 @@ UpArrowBar:
   amslatex: '\bar{\uparrow}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpArrowBar
+  character-name: UpArrowBar
   unicode-equivalent: "\u2912"
   unicode-equivalent-name: UPWARDS ARROW TO BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2912
@@ -10718,7 +10718,7 @@ UpArrowDownArrow:
   amslatex: '\updownarrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpArrowDownArrow
+  character-name: UpArrowDownArrow
   unicode-equivalent: "\u21C5"
   unicode-equivalent-name: UPWARDS ARROW LEFTWARDS OF DOWNWARDS ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+21C5
@@ -10730,7 +10730,7 @@ UpDownArrow:
   amslatex: '\updownarrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpDownArrow
+  character-name: UpDownArrow
   unicode-equivalent: "\u2195"
   unicode-equivalent-name: UP DOWN ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2195
@@ -10742,7 +10742,7 @@ UpEquilibrium:
   amslatex: '\upharpoonleft \downharpoonright'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpEquilibrium
+  character-name: UpEquilibrium
   unicode-equivalent: "\u296E"
   unicode-equivalent-name: UPWARDS HARPOON WITH BARB LEFT BESIDE DOWNWARDS HARPOON WITH BARB RIGHT
   unicode-reference: https://www.compart.com/en/unicode/U+296E
@@ -10765,7 +10765,7 @@ UpTee:
   esc-alias: uT
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpTee
+  character-name: UpTee
   unicode-equivalent: "\u22A5"
   unicode-equivalent-name: UP TACK
   unicode-reference: https://www.compart.com/en/unicode/U+22A5
@@ -10777,7 +10777,7 @@ UpTeeArrow:
   amslatex: '\underline{\uparrow}'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpTeeArrow
+  character-name: UpTeeArrow
   unicode-equivalent: "\u21A5"
   unicode-equivalent-name: UPWARDS ARROW FROM BAR
   unicode-reference: https://www.compart.com/en/unicode/U+21A5
@@ -10789,7 +10789,7 @@ UpperLeftArrow:
   amslatex: '\nwarrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpperLeftArrow
+  character-name: UpperLeftArrow
   unicode-equivalent: "\u2196"
   unicode-equivalent-name: NORTH WEST ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2196
@@ -10801,7 +10801,7 @@ UpperRightArrow:
   amslatex: '\nearrow'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpperRightArrow
+  character-name: UpperRightArrow
   unicode-equivalent: "\u2197"
   unicode-equivalent-name: NORTH EAST ARROW
   unicode-reference: https://www.compart.com/en/unicode/U+2197
@@ -10824,13 +10824,13 @@ UpSet:
   ascii: "^="
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpSet
+  character-name: UpSet
 
 UpSetDelayed:
   ascii: "^:="
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: UpSetDelayed
+  character-name: UpSetDelayed
 
 # The rendering of Uranus at https://reference.wolfram.com/language/ref/character/Uranus.html
 # looks more like U+26E2 (Astronomical Symbol for Uranus) than the Standard Unicode equivalent
@@ -10852,7 +10852,7 @@ Vee:
   esc-alias: v
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Vee
+  character-name: Vee
   unicode-equivalent: "\u22C1"
   unicode-equivalent-name: N-ARY LOGICAL OR
   unicode-reference: https://www.compart.com/en/unicode/U+22C1
@@ -10876,7 +10876,7 @@ VerticalBar:
   esc-alias: ' |'
   has-unicode-inverse: true
   is-letter-like: false
-  operator-name: VerticalBar
+  character-name: VerticalBar
   unicode-equivalent: "\u2758"
   unicode-equivalent-name: VERTICAL BAR
   unicode-reference: https://www.compart.com/en/unicode/U+2758
@@ -10916,7 +10916,7 @@ VerticalTilde:
   amslatex: '\wr'
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: VerticalTilde
+  character-name: VerticalTilde
   unicode-equivalent: "\u2240"
   unicode-equivalent-name: WREATH PRODUCT
   unicode-reference: https://www.compart.com/en/unicode/U+2240
@@ -10965,7 +10965,7 @@ Wedge:
   esc-alias: ^
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Wedge
+  character-name: Wedge
   unicode-equivalent: "\u22C0"
   unicode-equivalent-name: N-ARY LOGICAL AND
   unicode-reference: https://www.compart.com/en/unicode/U+22C0
@@ -11081,7 +11081,7 @@ Xi:
 Xnor:
   esc-alias: xnor
   has-unicode-inverse: false
-  operator-name: Xnor
+  character-name: Xnor
   is-letter-like: false
   wl-reference: https://reference.wolfram.com/language/ref/character/Xnor.html
   wl-unicode: "\uF4A2"
@@ -11092,7 +11092,7 @@ Xor:
   esc-alias: xor
   has-unicode-inverse: false
   is-letter-like: false
-  operator-name: Xor
+  character-name: Xor
   unicode-equivalent: "\u22BB"
   unicode-equivalent-name: XOR
   unicode-reference: https://www.compart.com/en/unicode/U+22BB

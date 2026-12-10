@@ -22,9 +22,9 @@ except ImportError:
 
     version_file = Path(__file__).parent.parent / "version.py"
     version_content = version_file.read_text()
-    version_line = [
+    version_line = next(
         line for line in version_content.split("\n") if line.startswith("__version__")
-    ][0]
+    )
     __version__ = ast.literal_eval(version_line.split("=")[1].strip().split("#")[0])
 from mathics_scanner.version import __version__  # noqa
 
@@ -47,19 +47,22 @@ def build_unicode_to_ascii_table(data):
             ascii_equiv = rf"\[{key}]"
 
         unicode_equivalent = entry.get("unicode-equivalent", None)
-        if unicode_equivalent is not None:
-            # Not already an ASCII character.
-            if unicode_equivalent != ascii_equiv and (
-                len(unicode_equivalent) != 1 or ord(unicode_equivalent) > 127
-            ):
-                result[unicode_equivalent] = ascii_equiv
+        # Not already an ASCII character.
+        if (
+            unicode_equivalent is not None
+            and unicode_equivalent != ascii_equiv
+            and (len(unicode_equivalent) != 1 or ord(unicode_equivalent) > 127)
+        ):
+            result[unicode_equivalent] = ascii_equiv
         wl_unicode = entry.get("wl-unicode", None)
-        if wl_unicode is not None and wl_unicode not in result:
-            # not ASCII.
-            if wl_unicode != ascii_equiv and (
-                len(wl_unicode) != 1 or ord(wl_unicode) > 127
-            ):
-                result[wl_unicode] = ascii_equiv
+        # not ASCII.
+        if (
+            wl_unicode is not None
+            and wl_unicode not in result
+            and wl_unicode != ascii_equiv
+            and (len(wl_unicode) != 1 or ord(wl_unicode) > 127)
+        ):
+            result[wl_unicode] = ascii_equiv
 
     return result
 
@@ -157,23 +160,23 @@ def compile_tables(data: dict) -> dict:
 
     # operator-to-unicode dictionary entry
     operator_to_precedence = {
-        v["operator-name"]: v["precedence"]
+        v["character-name"]: v["precedence"]
         for v in data.values()
-        if "operator-name" in v and "precedence" in v
+        if "character-name" in v and "precedence" in v
     }
 
     # operator-to-unicode dictionary entry
     operator_to_unicode = {
-        v["operator-name"]: v.get("unicode-equivalent", v.get("ascii"))
+        v["character-name"]: v.get("unicode-equivalent", v.get("ascii"))
         for v in data.values()
-        if "operator-name" in v and ("unicode-equivalent" in v or "ascii" in v)
+        if "character-name" in v and ("unicode-equivalent" in v or "ascii" in v)
     }
 
     # operator-to-ascii or character symbol name
     operator_to_ascii = {
-        v["operator-name"]: v.get("ascii", rf'\[{v["operator-name"]}]')
+        v["character-name"]: v.get("ascii", rf'\[{v["character-name"]}]')
         for k, v in data.items()
-        if "operator-name" in v and ("unicode-equivalent" in v or "ascii" in v)
+        if "character-name" in v and ("unicode-equivalent" in v or "ascii" in v)
     }
 
     # Conversion from unicode or ascii to wl dictionary entry.
@@ -210,7 +213,7 @@ def compile_tables(data: dict) -> dict:
         k: v.get("latex") for k, v in data.items() if "latex" in v
     }
 
-    operator_names = sorted([k for k, v in data.items() if "operator-name" in v])
+    character_names = sorted([k for k, v in data.items() if "character-name" in v])
 
     ascii_operators = []
     ascii_operator_to_character_symbol = {}
@@ -224,14 +227,16 @@ def compile_tables(data: dict) -> dict:
         if v.get("is-builtin-constant")
     }
 
-    for operator_name in operator_names:
+    for operator_name in character_names:
         # Operators with ASCII sequences list entry
         v = data[operator_name]
         ascii_name = v.get("ascii", None)
         if ascii_name is not None:
             ascii_operators.append(v["ascii"])
-            ascii_operator_to_character_symbol[ascii_name] = rf'\[{v["operator-name"]}]'
-            ascii_operator_to_symbol[ascii_name] = v["operator-name"]
+            ascii_operator_to_character_symbol[ascii_name] = (
+                rf'\[{v["character-name"]}]'
+            )
+            ascii_operator_to_symbol[ascii_name] = v["character-name"]
             # Mathics3 core stores the ascii operator value, Use that to get standard unicode
             # symbol, and failing use the ASCII sequence.
             ascii_operator_to_unicode[ascii_name] = v.get(
@@ -257,9 +262,9 @@ def compile_tables(data: dict) -> dict:
 
     # unicode-to-operator dictionary entry
     unicode_to_operator = {
-        v.get("unicode-equivalent", v.get("ascii")): v["operator-name"]
+        v.get("unicode-equivalent", v.get("ascii")): v["character-name"]
         for v in data.values()
-        if "operator-name" in v
+        if "character-name" in v
     }
 
     # Conversion from WL to the fully qualified names dictionary entry
@@ -295,11 +300,11 @@ def compile_tables(data: dict) -> dict:
         "ascii-operator-to-unicode": ascii_operator_to_unicode,
         "ascii-operator-to-wl-unicode": ascii_operator_to_wl_unicode,
         "builtin-constants": builtin_constants,
+        "character-names": character_names,
         "latex-named-characters": latex_named_characters,
         "letterlikes": letterlikes,
         "name-to-wl-unicode": name_to_wl_unicode,
         "named-characters": named_characters,
-        "operator-names": operator_names,
         "operator-to-precedence": operator_to_precedence,
         "operator-to-ascii": operator_to_ascii,
         "operator-to-unicode": operator_to_unicode,
@@ -329,11 +334,11 @@ ALL_FIELDS = [
     "ascii-operator-to-unicode",
     "ascii-operator-to-wl-unicode",
     # "builtin-constants",  # not used yet
+    "character-names",
     "latex-named-characters",
     "letterlikes",
     "name-to-wl-unicode",
     "named-characters",
-    "operator-names",
     "operator-to-amslatex",  # This is really an alias
     "operator-to-ascii",
     "operator-to-precedence",
