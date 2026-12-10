@@ -427,6 +427,39 @@ def test_symbol():
     )
 
 
+def test_symbol_ending_after_escaped_letterlike():
+    r"""A Symbol that continues with plain letters after an escaped
+    letterlike character, up to the end of the input, used to raise
+    IndexError."""
+    assert tokens(r"x\[Alpha]y") == [Token("Symbol", "x\u03b1y", 0)]
+    assert tokens(r"\[Alpha]y") == [Token("Symbol", "\u03b1y", 0)]
+    assert tokens(r"x\[Alpha]\[Beta]1") == [Token("Symbol", "x\u03b1\u03b21", 0)]
+    assert tokens(r"f[x\[Alpha]y]") == [
+        Token("Symbol", "f", 0),
+        Token("OpenSquare", "[", 1),
+        Token("Symbol", "x\u03b1y", 2),
+        Token("CloseSquare", "]", 12),
+    ]
+
+
+def test_string_position():
+    """A String token's position is where its opening quote is."""
+    assert tokens('"abc"') == [Token("String", '"abc"', 0)]
+    assert tokens('f["abc", x]') == [
+        Token("Symbol", "f", 0),
+        Token("OpenSquare", "[", 1),
+        Token("String", '"abc"', 2),
+        Token("RawComma", ",", 7),
+        Token("Symbol", "x", 9),
+        Token("CloseSquare", "]", 10),
+    ]
+    assert tokens(r'x <> "a\[Alpha]b"') == [
+        Token("Symbol", "x", 0),
+        Token("StringJoin", "<>", 2),
+        Token("String", '"a\u03b1b"', 5),
+    ]
+
+
 def test_unset():
     assert tokens("=.") == [Token("Unset", "=.", 0)]
 

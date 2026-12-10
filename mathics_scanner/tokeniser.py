@@ -834,7 +834,7 @@ class Tokeniser:
                     text += extension_str
                     self.pos += len(extension_str)
 
-                if source_text[self.pos] != "\\":
+                if self.pos >= len(source_text) or source_text[self.pos] != "\\":
                     break
 
                 try:
@@ -1037,7 +1037,7 @@ class Tokeniser:
                     text += extension_str
                     self.pos += len(extension_str)
 
-                if source_text[self.pos] != "\\":
+                if self.pos >= len(source_text) or source_text[self.pos] != "\\":
                     break
 
                 try:
@@ -1071,6 +1071,7 @@ class Tokeniser:
         positions of the returned string.
         """
         end = None
+        start_pos = self.pos
         self.pos += 1  # skip opening '"'
         newlines = []
         source_text = self.source_text
@@ -1148,7 +1149,7 @@ class Tokeniser:
         # FIXME: rethink whether we really need quotes at the beginning and
         # and of a string and redo. This will include revising whatever calls
         # parser.unescape string().
-        return Token("String", f'"{result}"', self.pos)
+        return Token("String", f'"{result}"', start_pos)
 
 
 # Call the function that initializes the dictionaries.
