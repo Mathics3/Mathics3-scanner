@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 import re
 import unicodedata
 from test.helper import yaml_data
@@ -30,12 +28,12 @@ def test_yaml_field_names():
         diff = set(v.keys()) - {
             "amslatex",
             "ascii",
+            "character-name",
             "esc-alias",
             "has-unicode-inverse",
             "is-builtin-constant",
             "is-letter-like",
             "latex",
-            "operator-name",
             "precedence",
             "unicode-block",
             "unicode-equivalent",
@@ -49,7 +47,7 @@ def test_yaml_field_names():
 
 
 def test_amslatex():
-    dup_amslatex = set(["\\Rightarrow", "\\rightarrow", "\\uparrow"])
+    dup_amslatex = {"\\Rightarrow", "\\rightarrow", "\\uparrow"}
     for k, v in yaml_data.items():
         a = v.get("amslatex", None)
         if a is None:
@@ -76,10 +74,10 @@ def test_operators():
     operator_name_seen = set()
 
     # These names have more than one operator symbol
-    dup_operators = set(["Apply", "Function", "MapApply", "LeftList"])
+    dup_operators = {"Apply", "Function", "MapApply", "LeftList"}
 
     # These symbols have more than one operator name
-    dup_operator_symbols = set(["?", "!"])
+    dup_operator_symbols = {"?", "!"}
 
     for k, v in yaml_data.items():
         if "operator-name" not in v:
@@ -157,12 +155,11 @@ def test_unicode_name():
 
 def test_wl_unicode():
     for k, v in yaml_data.items():
-        if "operator-name" in v:
-            if "ascii" in v:
-                # Operators like "**" or "?" don't need to
-                # have a wl-unicode equivalent and might not have a
-                # unique equivalent
-                continue
+        if "operator-name" in v and "ascii" in v:
+            # Operators like "**" or "?" don't need to
+            # have a wl-unicode equivalent and might not have a
+            # unique equivalent
+            continue
         assert (
             "wl-unicode" in v or "unicode-equivalent" in v or "ascii" in v
         ), f"{k} has neither wl-unicode, unicode-equivalent, nor ascii attribute"
@@ -170,9 +167,16 @@ def test_wl_unicode():
 
 def test_unicode_operators():
     exclude_list = frozenset(
-        """Apply3Ats LeftDoubleBracket Function FunctionAmpersand NotEqual RawGreater RawLeftBrace RightDoubleBracket""".split(
-            " "
-        )
+        [
+            "Apply3Ats",
+            "LeftDoubleBracket",
+            "Function",
+            "FunctionAmpersand",
+            "NotEqual",
+            "RawGreater",
+            "RawLeftBrace",
+            "RightDoubleBracket",
+        ]
     )
     for k, v in yaml_data.items():
         if k in exclude_list:

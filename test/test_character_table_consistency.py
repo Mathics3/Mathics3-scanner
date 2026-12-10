@@ -25,7 +25,7 @@ def test_ascii_fields_in_json():
                 name.isascii()
             ), f"Key name of table {ascii_key_dict} should be ASCII; is: {name}"
 
-    for ascii_list in ("ascii-operators", "operator-names"):
+    for ascii_list in ("ascii-operators", "character-names"):
         for name in json_data[ascii_list]:
             assert (
                 name.isascii()
