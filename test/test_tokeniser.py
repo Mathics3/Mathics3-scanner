@@ -466,3 +466,159 @@ def test_unset():
     assert tokens("= .") == [Token("Unset", "= .", 0)]
     assert tokens("=.5") == [Token("Set", "=", 0), Token("Number", ".5", 1)]
     assert tokens("= ..") == [Token("Set", "=", 0), Token("Repeated", "..", 2)]
+
+
+def test_token_tag_str_enum_and_completeness():
+    """Verify static TokenTag(StrEnum) compatibility and complete coverage."""
+    from mathics_scanner.token_tables import (
+        FILENAME_TOKENS,
+        NAME_PATTERN_TOKENS,
+        TOKENS,
+    )
+    from mathics_scanner.token_tags import TokenTag
+
+    assert isinstance(TokenTag.SYMBOL, str)
+    assert TokenTag.SYMBOL == "Symbol"
+    assert TokenTag.END == "END"
+    assert TokenTag.INVALID == "??invalid"
+
+    known_values = {member.value for member in TokenTag}
+    expected_tags = (
+        {"END", "??invalid"}
+        | {tag for tag, _ in TOKENS}
+        | {tag for tag, _ in FILENAME_TOKENS}
+        | {tag for tag, _ in NAME_PATTERN_TOKENS}
+        | set(OPERATOR_DATA["box-operators"])
+        | set(OPERATOR_DATA["no-meaning-infix-operators"])
+        | set(OPERATOR_DATA["no-meaning-prefix-operators"])
+        | set(OPERATOR_DATA["no-meaning-postfix-operators"])
+    )
+    missing = expected_tags - known_values
+    assert not missing, f"Tags missing from TokenTag: {sorted(missing)}"
+
+
+def test_token_tag_freshness():
+    """Verify committed mathics_scanner/token_tags.py matches operators.yml."""
+    from pathlib import Path
+
+    import yaml
+
+    from mathics_scanner.generate.operators import (
+        DEFAULT_DATA_DIR,
+        DEFAULT_TOKEN_TAGS_PATH,
+        compile_tables,
+        render_token_tags_module,
+    )
+
+    with (
+        open(DEFAULT_DATA_DIR / "operators.yml", "r", encoding="utf8") as op_f,
+        open(DEFAULT_DATA_DIR / "named-characters.yml", "r", encoding="utf8") as ch_f,
+    ):
+        op_data = yaml.load(op_f, Loader=yaml.FullLoader)
+        ch_data = yaml.load(ch_f, Loader=yaml.FullLoader)
+
+    rendered = render_token_tags_module(compile_tables(op_data, ch_data))
+    committed = Path(DEFAULT_TOKEN_TAGS_PATH).read_text(encoding="utf8")
+    assert committed == rendered
+
+
+def test_iterable_tokeniser_protocol():
+    """Verify __iter__ / __next__ parity with .next() and EOF StopIteration."""
+    from mathics_scanner.token_tags import TokenTag
+
+    src = "f[x + 1] // g"
+    it_tok = Tokeniser(SingleLineFeeder(src, "<iter>", ContainerKind.STRING))
+    iterated = list(it_tok)
+    assert iterated == tokens(src)
+    with pytest.raises(StopIteration):
+        next(it_tok)
+    eof = it_tok.next()
+    assert eof.tag == TokenTag.END
+
+    ml = Tokeniser(
+        MultiLineFeeder('"hello \nworld" + (* c\n*) x', "<ml>", ContainerKind.STRING)
+    )
+    assert [(t.tag, t.text) for t in ml] == [
+        ("String", '"hello \nworld"'),
+        ("Plus", "+"),
+        ("Symbol", "x"),
+    ]
+
+
+def test_lazy_escape_normalization_and_carve_out():
+    """Verify unified lazy escape normalization, WMA opener carve-out, and offsets."""
+    assert not hasattr(Tokeniser, "t_RawBackslash")
+
+    # Multi-form operator & escape equivalence
+    assert tokens(r"\.3d\.3d") == [Token("Equal", "==", 0)]
+    assert tokens(r"\.2d>") == [Token("Rule", "->", 0)]
+    assert tokens(r"100\[RawBackquote]6") == [Token("Number", "100`6", 0)]
+    assert tokens(r"100`\[RawBackquote]6") == [Token("Number", "100``6", 0)]
+    assert tokens(r"a12\[RawBackquote]b") == [Token("Symbol", "a12`b", 0)]
+    assert tokens(r"1\[Element]Integers") == [
+        Token("Number", "1", 0),
+        Token("Element", "\u2208", 1),
+        Token("Symbol", "Integers", 11),
+    ]
+    assert tokens(r"1\.2e\.2e") == [
+        Token("Number", "1", 0),
+        Token("Repeated", "..", 1),
+    ]
+    assert tokens("$Failed") == [Token("Symbol", "$Failed", 0)]
+    assert repr(tokens("$Failed")[0]) == "Token('Symbol', '$Failed', 0)"
+
+    # WMA opener carve-out: escaped quotes never open String; escaped '(' never opens (* comment
+    invalid_error(r"\.22abc\.22")
+    invalid_error(r"\042abc\042")
+    assert tokens(r"\.28* c *)") == [
+        Token("OpenParen", "(", 0),
+        Token("Times", "*", 4),
+        Token("Symbol", "c", 6),
+        Token("Times", "*", 8),
+        Token("CloseParen", ")", 9),
+    ]
+
+    # Split escapes across get_more_input() report exact combined source offsets
+    split_tok = Tokeniser(
+        MultiLineFeeder(
+            ["a + \\", "[Alpha] + \\", ".2d> b"], "<ml>", ContainerKind.STRING
+        )
+    )
+    assert list(split_tok) == [
+        Token("Symbol", "a", 0),
+        Token("Plus", "+", 2),
+        Token("Symbol", "\u03b1", 4),
+        Token("Plus", "+", 13),
+        Token("Rule", "->", 15),
+        Token("Symbol", "b", 21),
+    ]
+
+
+def test_precedence_and_lookahead_ordering():
+    """Verify concrete prefix/lookahead ordering invariants in dispatch tables."""
+    assert tokens(".5") == [Token("Number", ".5", 0)]
+    assert tokens("=.5") == [Token("Set", "=", 0), Token("Number", ".5", 1)]
+    assert tokens("=.") == [Token("Unset", "=.", 0)]
+    assert tokens("!!") == [Token("Factorial2", "!!", 0)]
+    assert tokens("|->") == [Token("Function", "|->", 0)]
+    assert tokens("===") == [Token("SameQ", "===", 0)]
+    assert tokens("==") == [Token("Equal", "==", 0)]
+    assert tokens("=") == [Token("Set", "=", 0)]
+    assert tokens("nu_/;(nu>0)") == [
+        Token("Pattern", "nu_", 0),
+        Token("Condition", "/;", 3),
+        Token("OpenParen", "(", 5),
+        Token("Symbol", "nu", 6),
+        Token("Greater", ">", 8),
+        Token("Number", "0", 9),
+        Token("CloseParen", ")", 10),
+    ]
+    assert tokens("a;;b") == [
+        Token("Symbol", "a", 0),
+        Token("Span", ";;", 1),
+        Token("Symbol", "b", 3),
+    ]
+    assert [tuple(item) for item in OPERATOR_DATA["plain-operator-tokens"]] == sorted(
+        [tuple(item) for item in OPERATOR_DATA["plain-operator-tokens"]],
+        key=lambda item: (-len(item[1]), item[1], item[0]),
+    )
