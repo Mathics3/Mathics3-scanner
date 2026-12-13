@@ -89,6 +89,7 @@ FILENAME_PATTERN = r"""
 base_names_pattern = rf"((?![0-9])([0-9${LETTERS}{LETTERLIKES}{NAMES_WILDCARDS}])+)"
 full_names_pattern = rf"(`?{base_names_pattern}(`{base_names_pattern})*)"
 
+# FIXME: eventually, we will migrate token names to the CodeTokenize name and then this table will be superfluous.
 MATHICS3_TAG_TO_CODETOKENIZE: Final[dict[str, str]] = {
     TokenTag.ADD_TO: "PlusEqual",
     TokenTag.ALTERNATIVES: "Bar",
@@ -132,6 +133,9 @@ MATHICS3_TAG_TO_CODETOKENIZE: Final[dict[str, str]] = {
 }
 
 # Leading-character dispatch buckets for ASCII tokens.
+# TODO: generate operator buckets from operators.json via generate/operators.py
+# (`plain-operator-tokens` is already emitted), leaving only non-operator lexical
+# rules (String, Slot, Out, Number, etc.) in code.
 LITERAL_TOKENS: dict[str, tuple[str, ...]] = {
     "!": (TokenTag.UNEQUAL, TokenTag.FACTORIAL2, TokenTag.FACTORIAL),
     '"': (TokenTag.STRING,),
@@ -271,6 +275,8 @@ def find_indices(
     return literal_indices
 
 
+# FIXME: token names here may migrate to CodeTokenize glyph-based names
+# (see MATHICS3_TAG_TO_CODETOKENIZE) in coordination with mathics-core's parser.
 def _explicit_expression_tokens() -> list[tuple[str, str]]:
     return [
         (TokenTag.LINEAR_SYNTAX_STAR, r" \\[*]"),

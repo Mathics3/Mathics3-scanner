@@ -345,7 +345,7 @@ class Tokeniser:
 
     def _skip_blank(self):
         """Skip whitespace, comments (* ... *), and \\\n line continuations."""
-        comment = []
+        comment: list[int] = []  # offset of comment start positions
         while True:
             if self.pos >= len(self.source_text):
                 if comment:
@@ -407,6 +407,13 @@ class Tokeniser:
         """Scan for a ``PutAppend`` token and enter "filename" mode."""
         return self._token_mode(pattern_match, TokenTag.PUT_APPEND, "filename")
 
+    # THINK ABOUT:
+    # The routine below is not strictly needed since the *parser* now sets the token mode.
+    # However, in standalone token reading, that is, without the parser,
+    # having this will give more correct answers. In particular,
+    # it makes mathics3-tokens give more correct answers, and
+    # test_tokeniser has a test that ??X identifies X as a NamePattern.
+    # If this is removed, test_information() of test_tokeniser should be changed.
     def t_QuestionQuestion(self, pattern_match: re.Match) -> Token:
         """Scan for ``QuestionQuestion`` token and enter "name-pattern" mode."""
         return self._token_mode(
