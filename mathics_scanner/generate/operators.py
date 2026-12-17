@@ -361,7 +361,9 @@ def main(output, token_tags, data_dir):
         )
     )
     if tags_out is not None:
-        tags_out.write_text(render_token_tags_module(data), encoding="utf8")
+        tags_out.write_text(
+            render_token_tags_module(data), encoding="utf8", newline="\n"
+        )
 
 
 if __name__ == "__main__":

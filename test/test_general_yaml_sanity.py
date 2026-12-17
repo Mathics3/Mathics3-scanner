@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 import re
 import unicodedata
 from test.helper import yaml_data
@@ -49,7 +47,7 @@ def test_yaml_field_names():
 
 
 def test_amslatex():
-    dup_amslatex = set(["\\Rightarrow", "\\rightarrow", "\\uparrow"])
+    dup_amslatex = {"\\Rightarrow", "\\rightarrow", "\\uparrow"}
     for k, v in yaml_data.items():
         a = v.get("amslatex", None)
         if a is None:
@@ -76,10 +74,10 @@ def test_operators():
     operator_name_seen = set()
 
     # These names have more than one operator symbol
-    dup_operators = set(["Apply", "Function", "MapApply", "LeftList"])
+    dup_operators = {"Apply", "Function", "MapApply", "LeftList"}
 
     # These symbols have more than one operator name
-    dup_operator_symbols = set(["?", "!"])
+    dup_operator_symbols = {"?", "!"}
 
     for k, v in yaml_data.items():
         if "operator-name" not in v:
@@ -115,7 +113,7 @@ def test_precedence():
 
 def test_unicode_name():
     for k, v in yaml_data.items():
-        # Hack to skip characters that are correct but that doesn't show up in
+        # Hack to skip characters that are correct but that don't show up in
         # unicodedata.name
         if "unicode-equivalent-name" not in v:
             continue
@@ -127,14 +125,14 @@ def test_unicode_name():
                 expected_name = " + ".join(unicodedata.name(c) for c in uni)
             except ValueError:
                 raise ValueError(
-                    f"{k}'s unicode-equivalent doesn't have a unicode name (it's not valid unicode)"
+                    f"{k}'s unicode-equivalent doesn't have a Unicode name (it's not valid Unicode)"
                 )
 
             name_in_yaml = v.get("unicode-equivalent-name")
 
             if name_in_yaml is None:
                 raise ValueError(
-                    "{k} has a unicode equivalent but doesn't have the unicode-equivalent-name field"
+                    "{k} has a Unicode equivalent but doesn't have the unicode-equivalent-name field"
                 )
 
             if k == "VerticalBar":
@@ -143,10 +141,10 @@ def test_unicode_name():
             # If uncodedata gives a different name, then it is possible that the same Unicode character
             # resides in two different code blocks, and in the YAML file we used one that uncodedata uses.
             # Sadly, since terminals use uncodedata and don't have a way to specify a specific Unicode code
-            # block like Supplimental Arrows-C.
+            # block like Supplemental Arrows-C.
             assert name_in_yaml == expected_name, (
                 f"{k} has uncodedata set to {expected_name} but it YAML says it is {name_in_yaml}.\n"
-                "Change Unicode value in YAML to be unambiquous. "
+                "Change Unicode value in YAML to be unambiguous. "
             )
         else:
             assert "ascii" in v, (
@@ -157,12 +155,11 @@ def test_unicode_name():
 
 def test_wl_unicode():
     for k, v in yaml_data.items():
-        if "operator-name" in v:
-            if "ascii" in v:
-                # Operators like "**" or "?" don't need to
-                # have a wl-unicode equivalent and might not have a
-                # unique equivalent
-                continue
+        if "operator-name" in v and "ascii" in v:
+            # Operators like "**" or "?" don't need to
+            # have a wl-unicode equivalent and might not have a
+            # unique equivalent
+            continue
         assert (
             "wl-unicode" in v or "unicode-equivalent" in v or "ascii" in v
         ), f"{k} has neither wl-unicode, unicode-equivalent, nor ascii attribute"
@@ -170,9 +167,16 @@ def test_wl_unicode():
 
 def test_unicode_operators():
     exclude_list = frozenset(
-        """Apply3Ats LeftDoubleBracket Function FunctionAmpersand NotEqual RawGreater RawLeftBrace RightDoubleBracket""".split(
-            " "
-        )
+        [
+            "Apply3Ats",
+            "LeftDoubleBracket",
+            "Function",
+            "FunctionAmpersand",
+            "NotEqual",
+            "RawGreater",
+            "RawLeftBrace",
+            "RightDoubleBracket",
+        ]
     )
     for k, v in yaml_data.items():
         if k in exclude_list:
@@ -215,7 +219,7 @@ def test_wl_unicode_name():
 
         if real_name is None:
             raise ValueError(
-                f"Section {name}'s wl-unicode has a name but it isn't listed"
+                f"Section {name}'s wl-unicode has a name, but it isn't listed"
             )
 
         # The WL name does not match the unicodedata name here:

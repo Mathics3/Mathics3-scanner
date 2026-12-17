@@ -1,8 +1,6 @@
-# -*- coding: utf-8 -*-
 import os
 from test.helper import yaml_data
-
-# from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 import pytest
@@ -28,6 +26,5 @@ def test_yaml_urls():
                             html
                         ), f"should have been able to get HTML for {k} ({url})"
                         print(f"got {k}")
-                # except* (URLError, HTTPError): # for when we have 3.11+
-                except Exception:
+                except HTTPError:
                     assert False, f"{k} ({url}) fails"
