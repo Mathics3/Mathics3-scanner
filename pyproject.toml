@@ -68,6 +68,7 @@ ignore-words = "codespell-ignore.txt"
 skip = "*.pyd,*.pyc,./.git,./.venv,./build"
 
 [tool.ruff.lint]
+# Currently, import sorting is handled by isort, not ruff.
 ignore = ["I001"]
 
 [tool.setuptools]

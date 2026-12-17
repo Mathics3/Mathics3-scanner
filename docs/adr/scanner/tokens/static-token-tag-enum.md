@@ -13,7 +13,7 @@
 `Token.tag` in `mathics_scanner/tokeniser.py` is currently an untyped `str`. Typos in tag names—both inside `Mathics3-scanner` and in downstream consumers such as `mathics-core`'s parser—pass `mypy` silently and only fail at runtime.
 
 ### When
-Applies to all token tag definitions emitted by `Tokeniser` and consumed by `Mathics3-scanner` tests or downstream parsers (`mathics-core`). Requires Python `>=3.11` (`enum.StrEnum` is available across all supported versions in `pyproject.toml`).
+Applies to all token tag definitions emitted by `Tokeniser` and consumed by `Mathics3-scanner` tests or downstream parsers (`mathics-core`). Currently Python `>=3.12`, so `enum.StrEnum` is available across all supported versions in `pyproject.toml`.
 
 ### Where
 - Include: `mathics_scanner/token_tags.py` (generated, committed), `mathics_scanner/generate/operators.py`, `mathics_scanner/tokeniser.py`
