@@ -31,7 +31,7 @@ except ImportError:
 def build_unicode_to_ascii_table(data):
     """
     Collect unicode-equivalent and wl-unicode characters
-    in data, and associate them to an ascii string.
+    in data, and associate them with an ASCII string.
     """
     result = {}
     for key, entry in data.items():
@@ -47,7 +47,7 @@ def build_unicode_to_ascii_table(data):
 
         unicode_equivalent = entry.get("unicode-equivalent", None)
 
-        # Do we have different Unicode the ASCII character?
+        # Do we have a different Unicode character than the ASCII character?
         if (
             unicode_equivalent is not None
             and unicode_equivalent != ascii_equiv
@@ -57,7 +57,7 @@ def build_unicode_to_ascii_table(data):
 
         wl_unicode = entry.get("wl-unicode", None)
 
-        # Do we have different WL Unicode the ASCII character?
+        # Do we have a different WL Unicode than the ASCII character?
         if (
             wl_unicode is not None
             and (wl_unicode not in result)
@@ -71,12 +71,12 @@ def build_unicode_to_ascii_table(data):
 
 def re_from_keys(d: dict) -> str:
     """
-    Takes dictionary whose keys are all strings and returns a regex that
-    matches any of the keys
+    Takes a dictionary whose keys are all strings and returns a regex that
+    matches any of the keys.
     """
 
     # The sorting is necessary to prevent the shorter keys from obscuring the
-    # longer ones when pattern-matchig
+    # longer ones when pattern-matching.
     return "|".join(sorted(map(re.escape, d.keys()), key=lambda k: (-len(k), k)))
 
 
@@ -84,10 +84,10 @@ def get_plain_text(char_name: str, char_data: dict, use_unicode: bool) -> str:
     """:param char_name: named character to look up.
     :param char_data: translation dictionary.
 
-    :returns: if use_unicode is True, then return the standard unicode equivalent
+    :returns: if use_unicode is True, then return the standard Unicode equivalent
     of the name if there is one.
 
-    Note that this may sometimes be different than the WL unicode
+    Note that this may sometimes be different than the WL Unicode
     value. An example of this is DifferentialD.
 
     If use_unicode is False, return char_name if it consists of only
@@ -107,23 +107,23 @@ def get_plain_text(char_name: str, char_data: dict, use_unicode: bool) -> str:
 
 def compile_tables(data: dict) -> dict:
     """
-    Compiles the general table into the tables used internally by the library.
-    This facilitates fast access of this information by clients needing this
+    Compiles the general table into the tables the library uses internally.
+    This facilitates fast access to this information by clients needing this
     information.
     """
 
     # Multiple entries in the YAML table are redundant in the following sense:
     # when a character has a plain-text equivalent but the plain-text
-    # equivalent is equal to it's WL unicode representation (i.e. the
+    # equivalent is equal to its WL unicode representation (i.e. the
     # "wl-unicode" field is the same as the "unicode-equivalent" field) then it
-    # is considered rendundant for us, since no conversion is needed.
+    # is considered redundant for us, since no conversion is needed.
     #
-    # As an optimization, we explicit remove any redundant characters from all
+    # As an optimization, we explicitly remove any redundant characters from all
     # JSON tables. This makes the tables smaller (therefore easier to load), as
-    # well as the correspond regex patterns. This implies that not all
-    # characters that have a unicode equivalent are included in `wl_to_ascii`
+    # well as the corresponding regex patterns. This implies that not all
+    # characters that have a Unicode equivalent are included in `wl_to_ascii`
     # or `wl_to_unicode_dict`. Furthermore, this implies that not all
-    # characters that have a unicode inverse are included in
+    # characters that have a Unicode inverse are included in
     # `unicode_to_wl_dict`
 
     for k, v in data.items():
@@ -178,7 +178,7 @@ def compile_tables(data: dict) -> dict:
     }
 
     # Conversion from unicode or ascii to wl dictionary entry.
-    # We filter the dictionary after it's first created to redundant entries
+    # We filter the dictionary after it's first created to remove redundant entries
     unicode_to_wl_dict = {
         v.get("unicode-equivalent", v.get("ascii")): v.get("wl-unicode", v.get("ascii"))
         for v in data.values()
@@ -233,8 +233,8 @@ def compile_tables(data: dict) -> dict:
             ascii_operators.append(v["ascii"])
             ascii_operator_to_character_symbol[ascii_name] = rf'\[{v["operator-name"]}]'
             ascii_operator_to_symbol[ascii_name] = v["operator-name"]
-            # Mathics3 core stores the ascii operator value, Use that to get standard unicode
-            # symbol, and failing use the ASCII sequence.
+            # Mathics3 core stores the ascii operator value; use that to get standard unicode
+            # symbol, and failing that, use the ASCII sequence.
             ascii_operator_to_unicode[ascii_name] = v.get(
                 "unicode-equivalent", v.get("ascii")
             )
@@ -278,7 +278,7 @@ def compile_tables(data: dict) -> dict:
     }
 
     # Conversion from wl to unicode dictionary entry
-    # We filter the dictionary after it's first created to redundant entries
+    # We filter the dictionary after it's first created to remove redundant entries
     wl_to_unicode_dict = {
         v["wl-unicode"]: get_plain_text(k, v, use_unicode=True)
         for k, v in data.items()
