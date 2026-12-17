@@ -35,3 +35,6 @@ Each ADR uses a concise five-part Markdown layout:
 | [`scanner/tokeniser/lazy-escape-normalization`](scanner/tokeniser/lazy-escape-normalization.md) | Lazy Cursor-Driven Escape Normalization and Build-Time Operator Dispatch | Proposed (Step 1 of `mathics-core#2152`) |
 | [`scanner/tokens/static-token-tag-enum`](scanner/tokens/static-token-tag-enum.md) | Generated Static `TokenTag(StrEnum)` | Proposed (Step 1 of `mathics-core#2152`) |
 | [`scanner/tokeniser/iterable-protocol`](scanner/tokeniser/iterable-protocol.md) | Standard Python Iterator Protocol on `Tokeniser` | Proposed (Step 1 of `mathics-core#2152`) |
+| [`scanner/tokens/codetokenize-glyph-names`](scanner/tokens/codetokenize-glyph-names.md) | Glyph-Based Token Names Aligned with `CodeTokenize` | Draft (follow-up to `#191`, `#190`) |
+| [`scanner/tables/generated-ascii-dispatch-buckets`](scanner/tables/generated-ascii-dispatch-buckets.md) | Generated ASCII Operator Dispatch Buckets in `LITERAL_TOKENS` | Draft (follow-up to `#191`) |
+| [`scanner/operators/operation-identity-and-labels`](scanner/operators/operation-identity-and-labels.md) | Surface Operator Composition and Semantic Operation Identity | Draft (clarifies `scanner/tokens/codetokenize-glyph-names`) |
