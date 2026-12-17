@@ -16,17 +16,16 @@ import yaml
 os.environ["MATHICS3_TABLE_GENERATION"] = "true"
 
 try:
-    from mathics_scanner.version import __version__  # noqa
+    from mathics_scanner.version import __version__
 except ImportError:
     import ast
 
     version_file = Path(__file__).parent.parent / "version.py"
     version_content = version_file.read_text()
-    version_line = [
+    version_line = next(
         line for line in version_content.split("\n") if line.startswith("__version__")
-    ][0]
+    )
     __version__ = ast.literal_eval(version_line.split("=")[1].strip().split("#")[0])
-from mathics_scanner.version import __version__  # noqa
 
 
 def build_unicode_to_ascii_table(data):
@@ -47,19 +46,25 @@ def build_unicode_to_ascii_table(data):
             ascii_equiv = rf"\[{key}]"
 
         unicode_equivalent = entry.get("unicode-equivalent", None)
-        if unicode_equivalent is not None:
-            # Not already an ASCII character.
-            if unicode_equivalent != ascii_equiv and (
-                len(unicode_equivalent) != 1 or ord(unicode_equivalent) > 127
-            ):
-                result[unicode_equivalent] = ascii_equiv
+
+        # Do we have different Unicode the ASCII character?
+        if (
+            unicode_equivalent is not None
+            and unicode_equivalent != ascii_equiv
+            and (len(unicode_equivalent) != 1 or ord(unicode_equivalent) > 127)
+        ):
+            result[unicode_equivalent] = ascii_equiv
+
         wl_unicode = entry.get("wl-unicode", None)
-        if wl_unicode is not None and wl_unicode not in result:
-            # not ASCII.
-            if wl_unicode != ascii_equiv and (
-                len(wl_unicode) != 1 or ord(wl_unicode) > 127
-            ):
-                result[wl_unicode] = ascii_equiv
+
+        # Do we have different WL Unicode the ASCII character?
+        if (
+            wl_unicode is not None
+            and (wl_unicode not in result)
+            and wl_unicode != ascii_equiv
+            and (len(wl_unicode) != 1 or ord(wl_unicode) > 127)
+        ):
+            result[wl_unicode] = ascii_equiv
 
     return result
 
@@ -92,14 +97,10 @@ def get_plain_text(char_name: str, char_data: dict, use_unicode: bool) -> str:
     """
     uni = char_data.get("unicode-equivalent", char_data.get("ascii"))
 
-    if uni is not None:
-        if use_unicode:
-            return uni
-
-        # If all of the characters in the unicode representation are valid
-        # ASCII then return the unicode representation
-        elif all(ord(c) < 127 for c in uni):
-            return uni
+    # If all of the characters in the unicode representation are valid
+    # ASCII, then return the unicode representation.
+    if uni is not None and (use_unicode or all(ord(c) < 127 for c in uni)):
+        return uni
 
     return f"\\[{char_name}]"
 
@@ -354,7 +355,7 @@ ALL_FIELDS = [
 
 
 @click.command()
-@click.version_option(version=__version__)  # NOQA
+@click.version_option(version=__version__)
 @click.option(
     "--field",
     "-f",
